@@ -1,0 +1,9 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="16dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Micro-Learning Quizzes" android:textSize="22sp" android:textStyle="bold" />
+    <Button android:id="@+id/btnStartQuiz"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Start: Plastic-Free Campus Quiz" />
+</LinearLayout>
