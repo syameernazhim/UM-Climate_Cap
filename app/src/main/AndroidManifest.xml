@@ -29,5 +29,9 @@
             android:name=".emergency.EmergencyGuideActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".ai.AITutorActivity"
+            android:exported="false" />
+
     </application>
 </manifest>

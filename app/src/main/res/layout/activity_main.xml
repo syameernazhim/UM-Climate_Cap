@@ -18,4 +18,11 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Emergency Guides" />
+
+    <Button
+        android:id="@+id/btnAITutor"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="AI Sustainability Tutor" />
+
 </LinearLayout>
