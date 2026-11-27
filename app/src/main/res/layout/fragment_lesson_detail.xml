@@ -35,6 +35,14 @@
             android:textSize="13sp"
             android:textColor="#757575" />
 
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="190dp"
+            android:layout_marginTop="20dp"
+            android:src="@drawable/plastic_free_campus"
+            android:scaleType="fitCenter"
+            android:contentDescription="Plastic-free campus illustration" />
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -71,6 +79,22 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
+            android:text="Plastic Waste Around Campus"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Common examples include:\n\n• Disposable water bottles.\n\n• Plastic straws and cups.\n\n• Takeaway food packaging.\n\n• Plastic shopping bags.\n\nThese items are often used briefly but can remain in the environment for a long time."
+            android:textSize="15sp"
+            android:lineSpacingExtra="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
             android:text="Key Takeaways"
             android:textSize="20sp"
             android:textStyle="bold" />
@@ -80,6 +104,23 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="• Bring your own reusable water bottle.\n\n• Use reusable food containers.\n\n• Avoid unnecessary plastic packaging.\n\n• Encourage friends to adopt sustainable habits."
+            android:textSize="15sp"
+            android:lineSpacingExtra="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Safety and Proper Disposal"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#1B5E20" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="• Separate recyclable plastic according to the available recycling guidelines.\n\n• Empty and rinse containers when required before recycling.\n\n• Never burn plastic waste, as it can release harmful fumes.\n\n• Avoid handling sharp, contaminated or unknown waste with bare hands. Inform campus cleaning staff when necessary."
             android:textSize="15sp"
             android:lineSpacingExtra="4dp" />
 
