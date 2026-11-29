@@ -6,14 +6,6 @@
         <entry key="Firebase Crashlytics">
           <value>
             <InsightsFilterSettings>
-              <option name="connection">
-                <ConnectionSetting>
-                  <option name="appId" value="com.example.umclimatecap" />
-                  <option name="mobileSdkAppId" value="1:287166417179:android:ce69adb918ebe839be2bbe" />
-                  <option name="projectId" value="um-climatecap" />
-                  <option name="projectNumber" value="287166417179" />
-                </ConnectionSetting>
-              </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />
               <option name="timeIntervalDays" value="THIRTY_DAYS" />
               <option name="visibilityType" value="ALL" />
