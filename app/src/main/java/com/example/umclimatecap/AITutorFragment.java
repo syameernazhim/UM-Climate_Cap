@@ -3,6 +3,8 @@ package com.example.umclimatecap;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.net.ConnectivityManager;
@@ -11,6 +13,7 @@ import android.net.NetworkCapabilities;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -45,6 +48,8 @@ import java.util.Locale;
 import java.util.concurrent.Executor;
 
 public class AITutorFragment extends Fragment {
+
+    private static final String TAG = "AITutorFragment";
 
     private EditText messageInput;
     private LinearLayout chatContainer;
@@ -168,10 +173,6 @@ public class AITutorFragment extends Fragment {
         chatScrollView = view.findViewById(R.id.chatScrollView);
         btnSend = view.findViewById(R.id.btnSend);
 
-        /*
-         * Keep the existing chat session if this Fragment's
-         * view is recreated. Do not create a new session unnecessarily.
-         */
         initializeChatIfNeeded();
 
         restoreChatHistory();
@@ -218,6 +219,13 @@ public class AITutorFragment extends Fragment {
             chat = model.startChat();
 
         } catch (Exception error) {
+
+            Log.e(
+                    TAG,
+                    "Failed to initialize Firebase AI chat",
+                    error
+            );
+
             chat = null;
         }
     }
@@ -308,9 +316,7 @@ public class AITutorFragment extends Fragment {
                             if (answer == null
                                     || answer.trim().isEmpty()) {
 
-                                handleResponseWithoutView(
-                                        null
-                                );
+                                handleResponseWithoutView(null);
 
                                 if (isAdded() && getView() != null) {
 
@@ -335,10 +341,6 @@ public class AITutorFragment extends Fragment {
                                 return;
                             }
 
-                            /*
-                             * If the view was temporarily destroyed,
-                             * save the AI reply for display next time.
-                             */
                             if (getView() == null
                                     || chatContainer == null) {
 
@@ -357,6 +359,12 @@ public class AITutorFragment extends Fragment {
 
                         @Override
                         public void onFailure(Throwable error) {
+
+                            Log.e(
+                                    TAG,
+                                    "Gemini request failed",
+                                    error
+                            );
 
                             requestInProgress = false;
 
@@ -387,6 +395,12 @@ public class AITutorFragment extends Fragment {
             );
 
         } catch (Exception error) {
+
+            Log.e(
+                    TAG,
+                    "Failed to send Gemini request",
+                    error
+            );
 
             requestInProgress = false;
 
@@ -655,6 +669,28 @@ public class AITutorFragment extends Fragment {
 
         messageView.setText(message);
         messageView.setTextSize(15);
+
+        messageView.setTextIsSelectable(true);
+
+messageView.setOnContextClickListener(v -> {
+    ClipboardManager clipboard =
+            (ClipboardManager) requireContext()
+                    .getSystemService(Context.CLIPBOARD_SERVICE);
+
+    if (clipboard != null) {
+        clipboard.setPrimaryClip(
+                ClipData.newPlainText("Chat message", message)
+        );
+
+        Toast.makeText(
+                requireContext(),
+                "Message copied!",
+                Toast.LENGTH_SHORT
+        ).show();
+    }
+
+    return true;
+});
 
         messageView.setTextColor(
                 Color.rgb(35, 45, 40)
