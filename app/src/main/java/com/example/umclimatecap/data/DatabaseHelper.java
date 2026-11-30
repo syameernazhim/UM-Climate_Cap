@@ -175,6 +175,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public boolean saveSurveyResponse(int knowledge, int attitude, int practice) {
         return saveSurveyResponse(knowledge, attitude, practice, "baseline");
     }
+
     // 6. Daily streak (Module 3). Call once when the app opens or a quiz is completed.
     // Same day -> unchanged. Yesterday -> +1. Missed a day (or first use) -> reset to 1.
     public int updateStreak() {
