@@ -43,11 +43,9 @@ public class ProfileFragment extends Fragment {
 
         super.onViewCreated(view, savedInstanceState);
 
-        tvProfileUsername =
-                view.findViewById(R.id.tvProfileUsername);
+        tvProfileUsername = view.findViewById(R.id.tv_profile_name);
 
-        tvProfilePoints =
-                view.findViewById(R.id.tvProfilePoints);
+        tvProfilePoints = view.findViewById(R.id.tv_stat_points);
 
         loadUserProfile();
     }
@@ -55,7 +53,7 @@ public class ProfileFragment extends Fragment {
     private void loadUserProfile() {
 
         DatabaseHelper databaseHelper =
-                new DatabaseHelper(requireContext());
+                DatabaseHelper.getInstance(requireContext());
 
         Cursor cursor = databaseHelper.getUserStats();
 

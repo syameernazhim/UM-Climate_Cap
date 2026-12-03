@@ -244,7 +244,7 @@ public class QuizFragment extends Fragment {
 
         // Connect to SQLite database
         DatabaseHelper databaseHelper =
-                new DatabaseHelper(requireContext());
+                DatabaseHelper.getInstance(requireContext());
 
         // Save quiz score first
         boolean scoreSaved =
