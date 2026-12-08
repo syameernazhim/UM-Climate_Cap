@@ -22,6 +22,7 @@ public class QuizListFragment extends Fragment {
 
         super.onViewCreated(view, savedInstanceState);
 
+        // Lesson 01: Plastic-Free Campus
         view.findViewById(R.id.btnStartQuiz)
                 .setOnClickListener(v -> {
 
@@ -30,6 +31,20 @@ public class QuizListFragment extends Fragment {
                             .replace(
                                     R.id.fragment_container,
                                     new LessonDetailFragment()
+                            )
+                            .addToBackStack(null)
+                            .commit();
+                });
+
+        // Lesson 02: Smart Waste Management
+        view.findViewById(R.id.btnStartSmartWaste)
+                .setOnClickListener(v -> {
+
+                    getParentFragmentManager()
+                            .beginTransaction()
+                            .replace(
+                                    R.id.fragment_container,
+                                    new SmartWasteLessonDetailFragment()
                             )
                             .addToBackStack(null)
                             .commit();

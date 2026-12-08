@@ -2,6 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#F5F8F5"
     android:fillViewport="true">
 
     <LinearLayout
@@ -10,126 +11,543 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="LESSON 01"
-            android:textColor="#2E7D32"
-            android:textStyle="bold"
-            android:textSize="12sp" />
-
-        <TextView
+        <!-- LESSON HEADER -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Plastic-Free Campus"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            android:textColor="#1B5E20" />
+            android:background="#1B5E3B"
+            android:orientation="vertical"
+            android:padding="22dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="5–10 minutes"
-            android:textSize="13sp"
-            android:textColor="#757575" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="MICRO-LEARNING  •  LESSON 01"
+                android:textColor="#C8E6C9"
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Plastic-Free\nCampus"
+                android:textColor="#FFFFFF"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Small changes today. A greener campus tomorrow."
+                android:textColor="#E8F5E9"
+                android:textSize="14sp"
+                android:lineSpacingExtra="3dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:background="#347B52"
+                android:padding="10dp"
+                android:text="⏱  5–10 MIN READ"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- LESSON IMAGE -->
         <ImageView
             android:layout_width="match_parent"
             android:layout_height="190dp"
-            android:layout_marginTop="20dp"
-            android:src="@drawable/plastic_free_campus"
+            android:layout_marginTop="18dp"
+            android:background="#E8F5E9"
+            android:contentDescription="Plastic-free campus illustration"
+            android:padding="8dp"
             android:scaleType="fitCenter"
-            android:contentDescription="Plastic-free campus illustration" />
+            android:src="@drawable/plastic_free_campus" />
 
+        <!-- INTRODUCTION -->
         <TextView
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="Introduction"
-            android:textSize="20sp"
+            android:layout_marginTop="26dp"
+            android:text="01  |  INTRODUCTION"
+            android:textColor="#2E7D32"
+            android:textSize="12sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Plastic pollution is one of the major environmental challenges today. Single-use plastics contribute to waste, pollute waterways and harm wildlife. As university students, we can play an important role in reducing plastic waste."
-            android:textSize="15sp"
-            android:lineSpacingExtra="4dp" />
+            android:text="Rethink Your Plastic Habits"
+            android:textColor="#183D2A"
+            android:textSize="22sp"
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="What You Will Learn"
-            android:textSize="20sp"
+            android:layout_marginTop="10dp"
+            android:text="Plastic is part of our everyday campus life. From takeaway containers to disposable bottles, many plastic products are used only once before being thrown away. Unfortunately, much of this waste can remain in the environment for hundreds of years."
+            android:textColor="#455A4C"
+            android:textSize="15sp"
+            android:lineSpacingExtra="5dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="#E5F3E8"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🌱  WHY DOES IT MATTER?"
+                android:textColor="#1B5E20"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Plastic waste can pollute rivers and oceans, harm wildlife and contribute to environmental damage. Reducing unnecessary plastic use helps create a cleaner and healthier campus."
+                android:textColor="#355640"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+        </LinearLayout>
+
+        <!-- LEARNING OBJECTIVES -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="02  |  YOUR LEARNING GOALS"
+            android:textColor="#2E7D32"
+            android:textSize="12sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="1. Understand the impact of single-use plastics.\n\n2. Identify common plastic waste around campus.\n\n3. Discover practical ways to reduce plastic consumption."
-            android:textSize="15sp"
-            android:lineSpacingExtra="4dp" />
+            android:text="By the end of this lesson, you should be able to:"
+            android:textColor="#455A4C"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="#FFFFFF"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="01   Understand the environmental impact of single-use plastics."
+                android:textColor="#263D2E"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="12dp"
+                android:background="#E5EDE6" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="02   Identify common plastic waste found around campus."
+                android:textColor="#263D2E"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="12dp"
+                android:background="#E5EDE6" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="03   Apply practical ways to reduce plastic consumption."
+                android:textColor="#263D2E"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+        </LinearLayout>
+
+        <!-- CAMPUS PLASTIC WASTE -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="03  |  KNOW YOUR WASTE"
+            android:textColor="#2E7D32"
+            android:textSize="12sp"
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="8dp"
             android:text="Plastic Waste Around Campus"
-            android:textSize="20sp"
+            android:textColor="#183D2A"
+            android:textSize="22sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Common examples include:\n\n• Disposable water bottles.\n\n• Plastic straws and cups.\n\n• Takeaway food packaging.\n\n• Plastic shopping bags.\n\nThese items are often used briefly but can remain in the environment for a long time."
-            android:textSize="15sp"
+            android:text="Look around your cafeteria, lecture halls and residential college. How many of these items do you use every day?"
+            android:textColor="#455A4C"
+            android:textSize="14sp"
             android:lineSpacingExtra="4dp" />
 
-        <TextView
+        <!-- EXAMPLE 1 -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="Key Takeaways"
-            android:textSize="20sp"
+            android:layout_marginTop="14dp"
+            android:background="#FFFFFF"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🥤  Disposable Bottles and Cups"
+                android:textColor="#245B37"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Commonly used when buying drinks from campus cafeterias and vending machines."
+                android:textColor="#607064"
+                android:textSize="14sp"
+                android:lineSpacingExtra="3dp" />
+
+        </LinearLayout>
+
+        <!-- EXAMPLE 2 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="#FFFFFF"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🍱  Takeaway Food Packaging"
+                android:textColor="#245B37"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Disposable food containers, lids and packaging that are often thrown away after one meal."
+                android:textColor="#607064"
+                android:textSize="14sp"
+                android:lineSpacingExtra="3dp" />
+
+        </LinearLayout>
+
+        <!-- EXAMPLE 3 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="#FFFFFF"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🛍️  Plastic Bags and Straws"
+                android:textColor="#245B37"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Single-use items provided during food purchases and takeaway orders."
+                android:textColor="#607064"
+                android:textSize="14sp"
+                android:lineSpacingExtra="3dp" />
+
+        </LinearLayout>
+
+        <!-- PRACTICAL ACTIONS -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="04  |  TAKE ACTION"
+            android:textColor="#2E7D32"
+            android:textSize="12sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="• Bring your own reusable water bottle.\n\n• Use reusable food containers.\n\n• Avoid unnecessary plastic packaging.\n\n• Encourage friends to adopt sustainable habits."
-            android:textSize="15sp"
-            android:lineSpacingExtra="4dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="Safety and Proper Disposal"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:textColor="#1B5E20" />
+            android:text="Make Your Campus Greener"
+            android:textColor="#183D2A"
+            android:textSize="22sp"
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="• Separate recyclable plastic according to the available recycling guidelines.\n\n• Empty and rinse containers when required before recycling.\n\n• Never burn plastic waste, as it can release harmful fumes.\n\n• Avoid handling sharp, contaminated or unknown waste with bare hands. Inform campus cleaning staff when necessary."
-            android:textSize="15sp"
+            android:text="You don't need to make big changes overnight. Start with these simple habits:"
+            android:textColor="#455A4C"
+            android:textSize="14sp"
             android:lineSpacingExtra="4dp" />
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="#E5F3E8"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="💧  BRING YOUR OWN BOTTLE"
+                android:textColor="#1B5E20"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="Refill a reusable water bottle instead of buying bottled drinks."
+                android:textColor="#355640"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="#E5F3E8"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🍱  USE REUSABLE CONTAINERS"
+                android:textColor="#1B5E20"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="Bring your own food container when purchasing takeaway meals."
+                android:textColor="#355640"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="#E5F3E8"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="♻️  RECYCLE RESPONSIBLY"
+                android:textColor="#1B5E20"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="Sort recyclable materials according to the recycling instructions provided on campus."
+                android:textColor="#355640"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="#E5F3E8"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🤝  INSPIRE OTHERS"
+                android:textColor="#1B5E20"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="Encourage friends and classmates to reduce single-use plastic together."
+                android:textColor="#355640"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <!-- SAFETY AND DISPOSAL -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="05  |  RESPONSIBLE DISPOSAL"
+            android:textColor="#2E7D32"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Dispose of Waste Properly"
+            android:textColor="#183D2A"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="#FFFFFF"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="✓  Follow the recycling guidelines available on campus."
+                android:textColor="#455A4C"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="✓  Empty and rinse containers when required before recycling."
+                android:textColor="#455A4C"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="✓  Never burn plastic waste because it can release harmful fumes."
+                android:textColor="#455A4C"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="✓  Avoid handling sharp or contaminated waste with bare hands."
+                android:textColor="#455A4C"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+        </LinearLayout>
+
+        <!-- KEY TAKEAWAY -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="#1B5E3B"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🌍  YOUR TAKEAWAY"
+                android:textColor="#C8E6C9"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="A plastic-free campus starts with you."
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Every reusable bottle, every avoided plastic bag and every responsible choice brings us one step closer to a sustainable campus."
+                android:textColor="#E8F5E9"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+        </LinearLayout>
+
+        <!-- QUIZ BUTTON -->
         <Button
             android:id="@+id/btnStartLessonQuiz"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
-            android:text="Start Quiz" />
+            android:layout_height="56dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="20dp"
+            android:backgroundTint="#2E7D32"
+            android:text="Test Your Knowledge  →"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
 
     </LinearLayout>
 

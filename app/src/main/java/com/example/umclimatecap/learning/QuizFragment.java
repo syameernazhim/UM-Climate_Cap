@@ -26,7 +26,6 @@ public class QuizFragment extends Fragment {
 
     private ProgressBar quizProgress;
     private RadioGroup rgAnswers;
-
     private RadioButton[] options;
 
     private Button btnNext;
@@ -34,51 +33,11 @@ public class QuizFragment extends Fragment {
 
     private int currentQuestion = 0;
     private int score = 0;
-
     private boolean quizCompleted = false;
 
-    private final String[] questions = {
-            "What is one effective way to reduce plastic waste on campus?",
-            "Which item is an example of single-use plastic?",
-            "Why is plastic pollution harmful to marine life?",
-            "Which action supports a plastic-free campus?",
-            "What should students do when they see recyclable plastic waste?"
-    };
-
-    private final String[][] answers = {
-            {
-                    "Use disposable plastic bottles",
-                    "Bring a reusable water bottle",
-                    "Use more plastic packaging",
-                    "Throw plastic waste anywhere"
-            },
-            {
-                    "Reusable metal bottle",
-                    "Cloth shopping bag",
-                    "Disposable plastic straw",
-                    "Reusable food container"
-            },
-            {
-                    "It provides food for marine animals",
-                    "It makes ocean water cleaner",
-                    "Marine animals may mistake plastic for food",
-                    "It helps marine animals grow"
-            },
-            {
-                    "Use reusable food containers",
-                    "Buy more bottled drinks",
-                    "Use plastic bags every day",
-                    "Ignore plastic waste"
-            },
-            {
-                    "Leave it on the ground",
-                    "Burn it openly",
-                    "Throw it into drains",
-                    "Place it in the appropriate recycling bin"
-            }
-    };
-
-    private final int[] correctAnswers = {1, 2, 2, 0, 3};
+    private String[] questions;
+    private String[][] answers;
+    private int[] correctAnswers;
 
     public QuizFragment() {
         super(R.layout.fragment_quiz);
@@ -122,12 +81,112 @@ public class QuizFragment extends Fragment {
 
         String quizId = requireArguments().getString(ARG_QUIZ_ID);
 
-        tvQuizTitle.setText("Quiz: " + quizId);
+        if ("smart_waste".equals(quizId)) {
+            loadSmartWasteQuiz();
+            tvQuizTitle.setText("Smart Waste Management Quiz");
+        } else {
+            loadPlasticFreeQuiz();
+            tvQuizTitle.setText("Plastic-Free Campus Quiz");
+        }
+
+        quizProgress.setMax(questions.length);
 
         btnNext.setOnClickListener(v -> nextQuestion());
         btnFinish.setOnClickListener(v -> finishQuiz());
 
         showQuestion();
+    }
+
+    private void loadPlasticFreeQuiz() {
+
+        questions = new String[]{
+                "What is one effective way to reduce plastic waste on campus?",
+                "Which item is an example of single-use plastic?",
+                "Why is plastic pollution harmful to marine life?",
+                "Which action supports a plastic-free campus?",
+                "What should students do when they see recyclable plastic waste?"
+        };
+
+        answers = new String[][]{
+                {
+                        "Use disposable plastic bottles",
+                        "Bring a reusable water bottle",
+                        "Use more plastic packaging",
+                        "Throw plastic waste anywhere"
+                },
+                {
+                        "Reusable metal bottle",
+                        "Cloth shopping bag",
+                        "Disposable plastic straw",
+                        "Reusable food container"
+                },
+                {
+                        "It provides food for marine animals",
+                        "It makes ocean water cleaner",
+                        "Marine animals may mistake plastic for food",
+                        "It helps marine animals grow"
+                },
+                {
+                        "Use reusable food containers",
+                        "Buy more bottled drinks",
+                        "Use plastic bags every day",
+                        "Ignore plastic waste"
+                },
+                {
+                        "Leave it on the ground",
+                        "Burn it openly",
+                        "Throw it into drains",
+                        "Place it in the appropriate recycling bin"
+                }
+        };
+
+        correctAnswers = new int[]{1, 2, 2, 0, 3};
+    }
+
+    private void loadSmartWasteQuiz() {
+
+        questions = new String[]{
+                "Which of the following is commonly recyclable?",
+                "What does the 3R principle stand for?",
+                "What should you do before recycling a food container?",
+                "How should you separate your waste on campus?",
+                "Where should used batteries be disposed of?"
+        };
+
+        answers = new String[][]{
+                {
+                        "Clean paper and cardboard",
+                        "Used tissues",
+                        "Food leftovers",
+                        "Greasy food waste"
+                },
+                {
+                        "Remove, Return, Replace",
+                        "Reduce, Reuse, Recycle",
+                        "Reuse, Remove, Repair",
+                        "Recycle, Reject, Replace"
+                },
+                {
+                        "Throw it away with food inside",
+                        "Mix it with general waste",
+                        "Empty and rinse it when required",
+                        "Leave leftover food inside"
+                },
+                {
+                        "Put all waste into one bin",
+                        "Choose a bin randomly",
+                        "Leave waste beside the bin",
+                        "Follow the labels on the waste bins"
+                },
+                {
+                        "Into any recycling bin",
+                        "Into a drain",
+                        "At a designated battery collection point",
+                        "Into food waste"
+                }
+        };
+
+        correctAnswers = new int[]{0, 1, 2, 3, 2};
     }
 
     private void showQuestion() {
@@ -148,12 +207,9 @@ public class QuizFragment extends Fragment {
         }
 
         if (currentQuestion == questions.length - 1) {
-
             btnNext.setVisibility(View.GONE);
             btnFinish.setVisibility(View.VISIBLE);
-
         } else {
-
             btnNext.setVisibility(View.VISIBLE);
             btnFinish.setVisibility(View.GONE);
         }
@@ -164,7 +220,6 @@ public class QuizFragment extends Fragment {
         int selectedId = rgAnswers.getCheckedRadioButtonId();
 
         if (selectedId == -1) {
-
             Toast.makeText(
                     requireContext(),
                     "Please select an answer first.",
@@ -188,7 +243,6 @@ public class QuizFragment extends Fragment {
         for (int i = 0; i < options.length; i++) {
 
             if (options[i].getId() == selectedId) {
-
                 selectedAnswer = i;
                 break;
             }
@@ -221,7 +275,6 @@ public class QuizFragment extends Fragment {
         int selectedId = rgAnswers.getCheckedRadioButtonId();
 
         if (selectedId == -1) {
-
             Toast.makeText(
                     requireContext(),
                     "Please select an answer first.",
@@ -231,10 +284,8 @@ public class QuizFragment extends Fragment {
             return;
         }
 
-        // Check the final question
         checkAnswer(selectedId);
 
-        // Prevent repeated submission
         quizCompleted = true;
         btnFinish.setEnabled(false);
 
@@ -242,24 +293,17 @@ public class QuizFragment extends Fragment {
 
         int pointsEarned = calculatePoints(score);
 
-        // Connect to SQLite database
         DatabaseHelper databaseHelper =
                 DatabaseHelper.getInstance(requireContext());
 
-        // Save quiz score first
         boolean scoreSaved =
                 databaseHelper.saveQuizScore(quizId, score);
 
         boolean pointsAdded = false;
 
-        // Award points only if the score was saved successfully
         if (scoreSaved && pointsEarned > 0) {
-
-            pointsAdded =
-                    databaseHelper.addPoints(pointsEarned);
-
+            pointsAdded = databaseHelper.addPoints(pointsEarned);
         } else if (scoreSaved) {
-
             pointsAdded = true;
         }
 
@@ -289,7 +333,6 @@ public class QuizFragment extends Fragment {
             ).show();
         }
 
-        // Navigate to results screen
         getParentFragmentManager()
                 .beginTransaction()
                 .replace(
