@@ -8,14 +8,12 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.NavController;
+import androidx.navigation.fragment.NavHostFragment;
 
 import com.example.umclimatecap.R;
 
 public class EmergencyListFragment extends Fragment {
-
-    public EmergencyListFragment() {
-        // Required empty public constructor
-    }
 
     @Nullable
     @Override
@@ -38,25 +36,22 @@ public class EmergencyListFragment extends Fragment {
 
         super.onViewCreated(view, savedInstanceState);
 
-        // Fire Emergency button
+        NavController nav =
+                NavHostFragment.findNavController(this);
+
+        // Fire Guide
         view.findViewById(R.id.btnFireDrill)
-                .setOnClickListener(v -> openGuide(new FireGuideFragment()));
+                .setOnClickListener(v ->
+                        nav.navigate(R.id.action_emergencyListFragment_to_fireGuideFragment));
 
-        // Flood Emergency button
+        // Flood Guide
         view.findViewById(R.id.btnFloodDrill)
-                .setOnClickListener(v -> openGuide(new FloodGuideFragment()));
+                .setOnClickListener(v ->
+                        nav.navigate(R.id.action_emergencyListFragment_to_floodGuideFragment));
 
-        // Earthquake Emergency button
+        // Earthquake Guide
         view.findViewById(R.id.btnEarthquakeDrill)
-                .setOnClickListener(v -> openGuide(new EarthquakeGuideFragment()));
-    }
-
-    private void openGuide(Fragment fragment) {
-
-        getParentFragmentManager()
-                .beginTransaction()
-                .replace(R.id.fragment_container, fragment)
-                .addToBackStack(null)
-                .commit();
+                .setOnClickListener(v ->
+                        nav.navigate(R.id.action_emergencyListFragment_to_earthquakeGuideFragment));
     }
 }

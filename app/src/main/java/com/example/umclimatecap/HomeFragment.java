@@ -1,6 +1,5 @@
 package com.example.umclimatecap;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -11,8 +10,6 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
-
-import com.example.umclimatecap.emergency.EmergencyGuideActivity;
 
 public class HomeFragment extends Fragment {
 
@@ -49,15 +46,8 @@ public class HomeFragment extends Fragment {
 
         // Emergency Drills
         v.findViewById(R.id.card_emergency)
-                .setOnClickListener(x -> {
-
-                    Intent intent = new Intent(
-                            requireContext(),
-                            EmergencyGuideActivity.class
-                    );
-
-                    startActivity(intent);
-                });
+                .setOnClickListener(x ->
+                        nav.navigate(R.id.emergencyListFragment));
 
         return v;
     }

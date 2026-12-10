@@ -2,6 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#F4F7F5"
     android:fillViewport="true">
 
     <LinearLayout
@@ -10,121 +11,298 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Emergency Drills"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            android:textColor="#1B5E20" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Learn how to respond safely during different emergency situations."
-            android:textSize="15sp"
-            android:textColor="#757575"
-            android:lineSpacingExtra="4dp" />
-
-        <!-- Fire Emergency -->
+        <!-- HEADER -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
             android:orientation="vertical"
-            android:padding="16dp"
-            android:background="#E8F5E9">
+            android:padding="22dp"
+            android:background="#174C38"
+            android:elevation="3dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="🔥 Fire Emergency"
-                android:textSize="20sp"
+                android:text="STAY PREPARED"
+                android:textColor="#C5F2D3"
+                android:textSize="12sp"
                 android:textStyle="bold"
-                android:textColor="#1B5E20" />
+                android:letterSpacing="0.12" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Learn evacuation procedures and important fire safety actions."
-                android:textSize="14sp" />
+                android:text="Emergency Drills"
+                android:textColor="#FFFFFF"
+                android:textSize="27sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Be ready. Stay calm. Know what to do when an emergency happens."
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+        </LinearLayout>
+
+        <!-- SECTION TITLE -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:text="Explore Safety Guides"
+            android:textColor="#183326"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="Choose an emergency situation to learn more."
+            android:textColor="#526157"
+            android:textSize="14sp" />
+
+        <!-- FIRE CARD -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="vertical"
+            android:padding="18dp"
+            android:background="@drawable/emergency_card_background"
+            android:elevation="3dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:gravity="center"
+                    android:text="🔥"
+                    android:textSize="29sp"
+                    android:background="#FFF0E8" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="FIRE EMERGENCY"
+                        android:textColor="#C83224"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.08" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Fire Safety"
+                        android:textColor="#183326"
+                        android:textSize="21sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Learn how to evacuate safely, avoid smoke and respond during a fire."
+                android:textColor="#34443A"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
 
             <Button
                 android:id="@+id/btnFireDrill"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Start Walkthrough" />
+                android:layout_height="50dp"
+                android:layout_marginTop="16dp"
+                android:backgroundTint="#D94332"
+                android:text="View Safety Guide  →"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
 
         </LinearLayout>
 
-        <!-- Flood Emergency -->
+        <!-- FLOOD CARD -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="18dp"
             android:orientation="vertical"
-            android:padding="16dp"
-            android:background="#E8F5E9">
+            android:padding="18dp"
+            android:background="@drawable/emergency_card_background"
+            android:elevation="3dp">
 
-            <TextView
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="🌊 Flood Emergency"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                android:textColor="#1B5E20" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:gravity="center"
+                    android:text="🌊"
+                    android:textSize="29sp"
+                    android:background="#E5F3FF" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="FLOOD EMERGENCY"
+                        android:textColor="#1765A0"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.08" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Flood Safety"
+                        android:textColor="#183326"
+                        android:textSize="21sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+            </LinearLayout>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Understand how to respond to rising water and move to safer areas."
-                android:textSize="14sp" />
+                android:layout_marginTop="16dp"
+                android:text="Understand how to respond to rising water, avoid flood hazards and reach safer ground."
+                android:textColor="#34443A"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
 
             <Button
                 android:id="@+id/btnFloodDrill"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Start Walkthrough" />
+                android:layout_height="50dp"
+                android:layout_marginTop="16dp"
+                android:backgroundTint="#2877B9"
+                android:text="View Safety Guide  →"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
 
         </LinearLayout>
 
-        <!-- Earthquake Emergency -->
+        <!-- EARTHQUAKE CARD -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="18dp"
             android:orientation="vertical"
-            android:padding="16dp"
-            android:background="#E8F5E9">
+            android:padding="18dp"
+            android:background="@drawable/emergency_card_background"
+            android:elevation="3dp">
 
-            <TextView
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="🌍 Earthquake Emergency"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                android:textColor="#1B5E20" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:gravity="center"
+                    android:text="🌍"
+                    android:textSize="29sp"
+                    android:background="#F0EAFE" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="EARTHQUAKE EMERGENCY"
+                        android:textColor="#6941A5"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.08" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Earthquake Safety"
+                        android:textColor="#183326"
+                        android:textSize="21sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+            </LinearLayout>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Learn the Drop, Cover and Hold On technique and how to stay safe."
-                android:textSize="14sp" />
+                android:layout_marginTop="16dp"
+                android:text="Learn the Drop, Cover and Hold On technique and how to protect yourself."
+                android:textColor="#34443A"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
 
             <Button
                 android:id="@+id/btnEarthquakeDrill"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Start Walkthrough" />
+                android:layout_height="50dp"
+                android:layout_marginTop="16dp"
+                android:backgroundTint="#7954B5"
+                android:text="View Safety Guide  →"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
 
         </LinearLayout>
+
+        <!-- FOOTER -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="16dp"
+            android:gravity="center"
+            android:text="Your safety starts with preparation."
+            android:textColor="#526157"
+            android:textSize="13sp"
+            android:textStyle="italic" />
 
     </LinearLayout>
 
