@@ -1,27 +1,51 @@
 package com.example.umclimatecap.gamification;
 
+/**
+ * Every badge in the "UM Sustainability Ambassador" system.
+ * The display name is what gets saved in the badges table, so do not rename
+ * a badge after release (users would lose it).
+ */
 public enum Badge {
-    FIRST_QUIZ("Quiz Starter", "Complete your first quiz."),
-    QUIZ_ACE("Quiz Ace", "Score 100% on a quiz."),
-    KNOWLEDGE_SEEKER("Knowledge Seeker", "Complete 5 quizzes."),
-    FAST_LEARNER("Fast Learner", "Complete 3 different micro-lessons."),
-    FLOOD_READY("Flood Ready", "Complete the flood emergency drill."),
-    HAZE_READY("Haze Ready", "Complete the haze emergency drill."),
-    PREPARED_CITIZEN("Prepared Citizen", "Complete every emergency drill."),
-    CURIOUS_MIND("Curious Mind", "Ask the AI Tutor 10 questions."),
-    KAP_REPORTER("Campus Voice", "Complete a KAP survey."),
-    STREAK_3("3-Day Streak", "Be active 3 days in a row."),
-    STREAK_7("Week Warrior", "Be active 7 days in a row."),
-    STREAK_14("Fortnight Hero", "Be active 14 days in a row."),
-    POINTS_100("Green Starter", "Earn 100 points."),
-    POINTS_500("Climate Champion", "Earn 500 points.");
+    // Learning (Module 1)
+    NOVICE_RECYCLER("Novice Recycler", "Complete your first waste quiz.", BadgeTier.BRONZE, "♻️"),
+    FAST_LEARNER("Fast Learner", "Read 2 different micro-lessons.", BadgeTier.BRONZE, "📖"),
+    QUIZ_ACE("Quiz Ace", "Score 100% on a quiz.", BadgeTier.SILVER, "🎯"),
+    KNOWLEDGE_SEEKER("Knowledge Seeker", "Complete 5 quizzes.", BadgeTier.SILVER, "🧠"),
+
+    // Emergency drills (Module 2)
+    FLOOD_READY("Flood Ready", "Complete the flood emergency drill.", BadgeTier.BRONZE, "🌊"),
+    FIRE_SAFE("Fire Safe", "Complete the fire emergency drill.", BadgeTier.BRONZE, "🔥"),
+    QUAKE_READY("Quake Ready", "Complete the earthquake emergency drill.", BadgeTier.BRONZE, "🏚️"),
+    PREPARED_CITIZEN("Prepared Citizen", "Complete every emergency drill.", BadgeTier.SILVER, "🛡️"),
+
+    // AI tutor (Module 4) and KAP survey (Module 5)
+    CURIOUS_MIND("Curious Mind", "Ask the AI Tutor 10 questions.", BadgeTier.BRONZE, "💬"),
+    KAP_REPORTER("Campus Voice", "Complete a KAP survey.", BadgeTier.BRONZE, "📝"),
+
+    // Streaks
+    STREAK_3("3-Day Streak", "Be active 3 days in a row.", BadgeTier.BRONZE, "📅"),
+    STREAK_7("Week Warrior", "Be active 7 days in a row.", BadgeTier.SILVER, "⚡"),
+    STREAK_14("Fortnight Hero", "Be active 14 days in a row.", BadgeTier.GOLD, "🌟"),
+
+    // Points
+    POINTS_100("Green Starter", "Earn 100 points.", BadgeTier.BRONZE, "🌱"),
+    POINTS_500("Climate Champion", "Earn 500 points.", BadgeTier.GOLD, "🏆"),
+
+    // Top badge: earned by collecting other badges
+    ECO_AMBASSADOR("UM Sustainability Ambassador",
+            "Unlock " + BadgeEvaluator.AMBASSADOR_BADGES_NEEDED + " other badges.",
+            BadgeTier.GOLD, "🌏");
 
     private final String displayName;
     private final String description;
+    private final BadgeTier tier;
+    private final String icon;
 
-    Badge(String displayName, String description) {
+    Badge(String displayName, String description, BadgeTier tier, String icon) {
         this.displayName = displayName;
         this.description = description;
+        this.tier = tier;
+        this.icon = icon;
     }
 
     public String getDisplayName() {
@@ -30,6 +54,14 @@ public enum Badge {
 
     public String getDescription() {
         return description;
+    }
+
+    public BadgeTier getTier() {
+        return tier;
+    }
+
+    public String getIcon() {
+        return icon;
     }
 
     public static Badge fromName(String name) {
