@@ -1,62 +1,95 @@
 package com.example.umclimatecap;
 
+import android.database.Cursor;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.google.android.material.textfield.TextInputEditText;
+import com.example.umclimatecap.data.DatabaseHelper;
 
 public class ProfileFragment extends Fragment {
 
-    private TextView tvName;
+    private TextView tvProfileUsername;
+    private TextView tvProfilePoints;
+
+    public ProfileFragment() {
+        // Required empty public constructor
+    }
 
     @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             @Nullable ViewGroup container,
-                             @Nullable Bundle savedInstanceState) {
-        View v = inflater.inflate(R.layout.fragment_profile, container, false);
+    public View onCreateView(
+            @NonNull LayoutInflater inflater,
+            @Nullable ViewGroup container,
+            @Nullable Bundle savedInstanceState) {
 
-        tvName = v.findViewById(R.id.tv_profile_name);
-        tvName.setText(UserProfile.getName(requireContext()));
-
-        // tapping the name or the pencil opens the editor
-        tvName.setOnClickListener(x -> showEditNameDialog());
-        v.findViewById(R.id.btn_edit_name).setOnClickListener(x -> showEditNameDialog());
-        return v;
+        return inflater.inflate(
+                R.layout.fragment_profile,
+                container,
+                false
+        );
     }
 
-    private void showEditNameDialog() {
-        View dialogView = getLayoutInflater().inflate(R.layout.dialog_edit_name, null);
-        TextInputEditText input = dialogView.findViewById(R.id.et_name);
-        input.setText(UserProfile.getName(requireContext()));
-        if (input.getText() != null) {
-            input.setSelection(input.getText().length());
+    @Override
+    public void onViewCreated(
+            @NonNull View view,
+            @Nullable Bundle savedInstanceState) {
+
+        super.onViewCreated(view, savedInstanceState);
+
+        tvProfileUsername = view.findViewById(R.id.tv_profile_name);
+
+        tvProfilePoints = view.findViewById(R.id.tv_stat_points);
+
+        loadUserProfile();
+    }
+
+    private void loadUserProfile() {
+
+        DatabaseHelper databaseHelper =
+                DatabaseHelper.getInstance(requireContext());
+
+        Cursor cursor = databaseHelper.getUserStats();
+
+        if (cursor != null) {
+
+            try {
+
+                if (cursor.moveToFirst()) {
+
+                    int usernameIndex =
+                            cursor.getColumnIndex("username");
+
+                    int pointsIndex =
+                            cursor.getColumnIndex("total_points");
+
+                    if (usernameIndex != -1 && pointsIndex != -1) {
+
+                        String username =
+                                cursor.getString(usernameIndex);
+
+                        int totalPoints =
+                                cursor.getInt(pointsIndex);
+
+                        tvProfileUsername.setText(username);
+
+                        tvProfilePoints.setText(
+                                totalPoints + " Points"
+                        );
+                    }
+                }
+
+            } finally {
+                cursor.close();
+            }
         }
 
-        new MaterialAlertDialogBuilder(requireContext())
-                .setTitle("Edit name")
-                .setView(dialogView)
-                .setPositiveButton("Save", (dialog, which) -> {
-                    String newName = input.getText() == null
-                            ? "" : input.getText().toString().trim();
-                    if (newName.isEmpty()) {
-                        Toast.makeText(requireContext(),
-                                "Name can't be empty", Toast.LENGTH_SHORT).show();
-                        return;
-                    }
-                    UserProfile.setName(requireContext(), newName);
-                    tvName.setText(newName);
-                })
-                .setNegativeButton("Cancel", null)
-                .show();
+        databaseHelper.close();
     }
 }

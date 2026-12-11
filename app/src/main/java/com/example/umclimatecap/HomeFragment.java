@@ -15,15 +15,40 @@ public class HomeFragment extends Fragment {
 
     @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             @Nullable ViewGroup container,
-                             @Nullable Bundle savedInstanceState) {
-        View v = inflater.inflate(R.layout.fragment_home, container, false);
-        NavController nav = NavHostFragment.findNavController(this);
+    public View onCreateView(
+            @NonNull LayoutInflater inflater,
+            @Nullable ViewGroup container,
+            @Nullable Bundle savedInstanceState) {
 
-        v.findViewById(R.id.card_continue).setOnClickListener(x -> nav.navigate(R.id.learnFragment));
-        v.findViewById(R.id.card_learn).setOnClickListener(x -> nav.navigate(R.id.learnFragment));
-        v.findViewById(R.id.card_tutor).setOnClickListener(x -> nav.navigate(R.id.aiTutorFragment));
+        View v = inflater.inflate(
+                R.layout.fragment_home,
+                container,
+                false
+        );
+
+        NavController nav =
+                NavHostFragment.findNavController(this);
+
+        // Continue Learning
+        v.findViewById(R.id.card_continue)
+                .setOnClickListener(x ->
+                        nav.navigate(R.id.learnFragment));
+
+        // Learn
+        v.findViewById(R.id.card_learn)
+                .setOnClickListener(x ->
+                        nav.navigate(R.id.learnFragment));
+
+        // AI Tutor
+        v.findViewById(R.id.card_tutor)
+                .setOnClickListener(x ->
+                        nav.navigate(R.id.aiTutorFragment));
+
+        // Emergency Drills
+        v.findViewById(R.id.card_emergency)
+                .setOnClickListener(x ->
+                        nav.navigate(R.id.emergencyListFragment));
+
         return v;
     }
 }
