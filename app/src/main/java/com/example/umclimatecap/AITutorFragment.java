@@ -28,6 +28,8 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import com.example.umclimatecap.gamification.GamificationManager;
+import com.example.umclimatecap.gamification.GamificationUi;
 
 import com.google.common.util.concurrent.FutureCallback;
 import com.google.common.util.concurrent.Futures;
@@ -282,6 +284,9 @@ public class AITutorFragment extends Fragment {
         }
 
         addMessage(message, true);
+        // Module 3: count the question for the Curious Mind badge (+points, capped daily)
+        GamificationUi.showOutcome(requireContext(),
+                GamificationManager.onAiQuestionAsked(requireContext()));
 
         messageInput.setText("");
 

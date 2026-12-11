@@ -13,6 +13,8 @@ import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 
 import com.example.umclimatecap.R;
+import com.example.umclimatecap.gamification.DrillType;
+import com.example.umclimatecap.gamification.GamificationUi;
 
 public class EarthquakeGuideFragment extends Fragment {
 
@@ -46,5 +48,8 @@ public class EarthquakeGuideFragment extends Fragment {
             NavController navController = Navigation.findNavController(v);
             navController.navigateUp();
         });
+
+        // Module 3: "Mark drill as completed" button at the bottom of the guide
+        GamificationUi.addDrillCompleteButton(this, view, DrillType.EARTHQUAKE);
     }
 }
