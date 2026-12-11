@@ -34,7 +34,7 @@ public enum Badge {
     // Top badge: earned by collecting other badges
     ECO_AMBASSADOR("UM Sustainability Ambassador",
             "Unlock " + BadgeEvaluator.AMBASSADOR_BADGES_NEEDED + " other badges.",
-            BadgeTier.GOLD, "🌏");
+            BadgeTier.PLATINUM, "🌏");
 
     private final String displayName;
     private final String description;

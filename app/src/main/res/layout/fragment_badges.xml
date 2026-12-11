@@ -184,11 +184,20 @@
         android:text="0 of 16 badges unlocked"
         android:textColor="@color/text_secondary" />
 
-    <!-- One item_badge row per badge is added here by BadgesFragment -->
+    <!-- One section per tier (Platinum, Gold, Silver, Bronze), each with a 3-column
+         grid of item_badge_tile medals. Filled in by BadgesFragment. -->
     <LinearLayout
-        android:id="@+id/badges_list"
+        android:id="@+id/badges_sections"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
         android:orientation="vertical" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:gravity="center"
+        android:text="Tap a badge to see how to earn it"
+        android:textColor="@color/nav_inactive"
+        android:textSize="12sp" />
 </LinearLayout>
