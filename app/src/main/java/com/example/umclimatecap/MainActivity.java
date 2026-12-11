@@ -21,6 +21,13 @@ public class MainActivity extends AppCompatActivity {
         NavController navController = navHost.getNavController();
 
         BottomNavigationView bottomNav = findViewById(R.id.bottom_nav);
-        NavigationUI.setupWithNavController(bottomNav, navController);
+        bottomNav.setOnItemSelectedListener(item -> {
+            if (item.getItemId() == R.id.homeFragment) {
+                navController.popBackStack(R.id.homeFragment, false);
+                return true;
+            }
+
+            return NavigationUI.onNavDestinationSelected(item, navController);
+        });
     }
 }
