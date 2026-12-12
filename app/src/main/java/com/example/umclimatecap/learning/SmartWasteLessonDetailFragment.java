@@ -8,6 +8,8 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.example.umclimatecap.R;
+import com.example.umclimatecap.gamification.GamificationManager;
+import com.example.umclimatecap.gamification.GamificationUi;
 
 public class SmartWasteLessonDetailFragment extends Fragment {
 
@@ -24,6 +26,10 @@ public class SmartWasteLessonDetailFragment extends Fragment {
 
         view.findViewById(R.id.btnStartLessonQuiz)
                 .setOnClickListener(v -> {
+
+                    // Module 3: lesson read (points first time only)
+                    GamificationUi.showOutcome(requireContext(),
+                            GamificationManager.onLessonCompleted(requireContext(), "smart_waste"));
 
                     getParentFragmentManager()
                             .beginTransaction()

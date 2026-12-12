@@ -15,6 +15,8 @@ import androidx.fragment.app.Fragment;
 
 import com.example.umclimatecap.R;
 import com.example.umclimatecap.data.DatabaseHelper;
+import com.example.umclimatecap.gamification.GamificationManager;
+import com.example.umclimatecap.gamification.GamificationUi;
 
 public class QuizFragment extends Fragment {
 
@@ -331,6 +333,12 @@ public class QuizFragment extends Fragment {
                             pointsEarned + " points.",
                     Toast.LENGTH_SHORT
             ).show();
+        }
+
+        // Module 3: quiz streak, perfect-score count and badges
+        if (scoreSaved) {
+            GamificationUi.showOutcome(requireContext(),
+                    GamificationManager.onQuizCompleted(requireContext(), score, questions.length));
         }
 
         getParentFragmentManager()
