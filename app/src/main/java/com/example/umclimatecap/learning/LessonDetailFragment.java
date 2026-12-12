@@ -9,6 +9,8 @@ import androidx.fragment.app.Fragment;
 
 import com.example.umclimatecap.ProgressManager;
 import com.example.umclimatecap.R;
+import com.example.umclimatecap.gamification.GamificationManager;
+import com.example.umclimatecap.gamification.GamificationUi;
 
 public class LessonDetailFragment extends Fragment {
 
@@ -32,6 +34,9 @@ public class LessonDetailFragment extends Fragment {
 
                     // The user reached the end of the lesson: count it for the progress bar
                     ProgressManager.markCompleted(requireContext(), "lesson_plastic_free");
+                    // Module 3: lesson read (points first time only)
+                    GamificationUi.showOutcome(requireContext(),
+                            GamificationManager.onLessonCompleted(requireContext(), "plastic_free"));
 
                     getParentFragmentManager()
                             .beginTransaction()
