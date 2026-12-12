@@ -29,17 +29,29 @@ public class HomeFragment extends Fragment {
                              @Nullable Bundle savedInstanceState) {
         View v = inflater.inflate(R.layout.fragment_home, container, false);
 
+        // Progress bar views (from profile-ui)
         tvPercent = v.findViewById(R.id.tv_progress_percent);
         tvLabel = v.findViewById(R.id.tv_progress_label);
         tvHint = v.findViewById(R.id.tv_progress_hint);
         progressBar = v.findViewById(R.id.progress_bar);
 
         NavController nav = NavHostFragment.findNavController(this);
+
+        // Continue Learning
         v.findViewById(R.id.card_continue).setOnClickListener(x -> nav.navigate(R.id.learnFragment));
+
+        // Learn
         v.findViewById(R.id.card_learn).setOnClickListener(x -> nav.navigate(R.id.learnFragment));
+
+        // AI Tutor
         v.findViewById(R.id.card_tutor).setOnClickListener(x -> nav.navigate(R.id.aiTutorFragment));
+
+        // Emergency Drills (from main)
+        v.findViewById(R.id.card_emergency).setOnClickListener(x -> nav.navigate(R.id.emergencyListFragment));
+
         return v;
     }
+        
 
     @Override
     public void onResume() {

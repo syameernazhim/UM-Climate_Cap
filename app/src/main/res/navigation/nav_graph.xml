@@ -4,23 +4,87 @@
     xmlns:tools="http://schemas.android.com/tools"
     app:startDestination="@id/homeFragment">
 
+    <!-- HOME -->
     <fragment
         android:id="@+id/homeFragment"
         android:name="com.example.umclimatecap.HomeFragment"
         tools:layout="@layout/fragment_home" />
 
+    <!-- LEARN -->
     <fragment
         android:id="@+id/learnFragment"
         android:name="com.example.umclimatecap.LearnFragment"
         tools:layout="@layout/fragment_learn" />
 
+    <!-- AI TUTOR -->
     <fragment
         android:id="@+id/aiTutorFragment"
         android:name="com.example.umclimatecap.AITutorFragment"
         tools:layout="@layout/fragment_ai_tutor" />
 
+    <!-- PROFILE -->
     <fragment
         android:id="@+id/profileFragment"
         android:name="com.example.umclimatecap.ProfileFragment"
         tools:layout="@layout/fragment_profile" />
+
+    <!-- EMERGENCY LIST -->
+    <fragment
+        android:id="@+id/emergencyListFragment"
+        android:name="com.example.umclimatecap.emergency.EmergencyListFragment"
+        tools:layout="@layout/fragment_emergency_list">
+
+        <action
+            android:id="@+id/action_emergencyListFragment_to_fireGuideFragment"
+            app:destination="@id/fireGuideFragment" />
+
+        <action
+            android:id="@+id/action_emergencyListFragment_to_floodGuideFragment"
+            app:destination="@id/floodGuideFragment" />
+
+        <action
+            android:id="@+id/action_emergencyListFragment_to_earthquakeGuideFragment"
+            app:destination="@id/earthquakeGuideFragment" />
+
+    </fragment>
+
+    <!-- FIRE GUIDE -->
+    <fragment
+        android:id="@+id/fireGuideFragment"
+        android:name="com.example.umclimatecap.emergency.FireGuideFragment">
+
+        <action
+            android:id="@+id/action_fireGuideFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/homeFragment"
+            app:popUpToInclusive="false" />
+
+    </fragment>
+
+    <!-- FLOOD GUIDE -->
+    <fragment
+        android:id="@+id/floodGuideFragment"
+        android:name="com.example.umclimatecap.emergency.FloodGuideFragment">
+
+        <action
+            android:id="@+id/action_floodGuideFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/homeFragment"
+            app:popUpToInclusive="false" />
+
+    </fragment>
+
+    <!-- EARTHQUAKE GUIDE -->
+    <fragment
+        android:id="@+id/earthquakeGuideFragment"
+        android:name="com.example.umclimatecap.emergency.EarthquakeGuideFragment">
+
+        <action
+            android:id="@+id/action_earthquakeGuideFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/homeFragment"
+            app:popUpToInclusive="false" />
+
+    </fragment>
+
 </navigation>
