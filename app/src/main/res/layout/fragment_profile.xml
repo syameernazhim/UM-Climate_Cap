@@ -147,7 +147,6 @@
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
 
-        <!-- Badges section: Adif's fragment goes here -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

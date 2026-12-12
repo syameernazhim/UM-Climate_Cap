@@ -8,6 +8,5 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:text="Badges and streak (Adif)"
         android:textColor="@color/text_secondary" />
 </FrameLayout>

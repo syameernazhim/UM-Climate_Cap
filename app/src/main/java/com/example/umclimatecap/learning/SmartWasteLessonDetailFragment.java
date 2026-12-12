@@ -7,6 +7,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.example.umclimatecap.ProgressManager;
 import com.example.umclimatecap.R;
 
 public class SmartWasteLessonDetailFragment extends Fragment {
@@ -22,8 +23,15 @@ public class SmartWasteLessonDetailFragment extends Fragment {
 
         super.onViewCreated(view, savedInstanceState);
 
+        // Remember this lesson for Home's "Continue Learning" card
+        ProgressManager.setLastLearning(
+                requireContext(), "smart_waste", "Smart Waste Management", "Lesson");
+
         view.findViewById(R.id.btnStartLessonQuiz)
                 .setOnClickListener(v -> {
+
+                    // The user reached the end of the lesson: count it for the progress bar
+                    ProgressManager.markCompleted(requireContext(), "lesson_smart_waste");
 
                     getParentFragmentManager()
                             .beginTransaction()
