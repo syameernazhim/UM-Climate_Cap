@@ -76,13 +76,15 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp">
                     <TextView
+                        android:id="@+id/tv_progress_percent"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="65%"
+                        android:text="0%"
                         android:textColor="@color/um_green_dark"
                         android:textSize="40sp"
                         android:textStyle="bold" />
                     <TextView
+                        android:id="@+id/tv_progress_label"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentEnd="true"
@@ -90,40 +92,44 @@
                         android:background="@drawable/bg_pill"
                         android:paddingHorizontal="14dp"
                         android:paddingVertical="6dp"
-                        android:text="Good progress"
+                        android:text="Getting started"
                         android:textColor="@color/um_green_pill_text"
                         android:textStyle="bold" />
                 </RelativeLayout>
 
                 <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progress_bar"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:progress="65"
+                    android:progress="0"
                     app:indicatorColor="@color/um_green"
                     app:trackColor="@color/um_green_track"
                     app:trackCornerRadius="8dp"
                     app:trackThickness="10dp" />
 
                 <TextView
+                    android:id="@+id/tv_progress_hint"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="Keep learning to reach your next milestone!"
+                    android:text="Complete a lesson or quiz to get started"
                     android:textColor="@color/um_green_dark" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Continue Learning: hidden until the user opens a lesson -->
         <TextView
+            android:id="@+id/tv_continue_heading"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:text="Continue Learning"
             android:textColor="@color/text_primary"
             android:textSize="20sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:visibility="gone" />
 
-        <!-- Continue card -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_continue"
             android:layout_width="match_parent"
@@ -131,6 +137,7 @@
             android:layout_marginTop="12dp"
             android:clickable="true"
             android:focusable="true"
+            android:visibility="gone"
             app:cardBackgroundColor="@color/bg_black"
             app:cardCornerRadius="20dp"
             app:cardElevation="0dp"
@@ -165,17 +172,19 @@
                     android:layout_weight="1"
                     android:orientation="vertical">
                     <TextView
+                        android:id="@+id/tv_continue_title"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Climate Change Basics"
+                        android:text=""
                         android:textColor="@color/text_primary"
                         android:textSize="18sp"
                         android:textStyle="bold" />
                     <TextView
+                        android:id="@+id/tv_continue_subtitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Chapter 3 · Environmental Awareness"
+                        android:text=""
                         android:textColor="@color/text_secondary" />
                     <TextView
                         android:layout_width="wrap_content"
@@ -285,7 +294,7 @@
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
 
-        <!-- Emergency Drills Card -->
+        <!-- Emergency card -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_emergency"
             android:layout_width="match_parent"
@@ -298,48 +307,25 @@
             app:cardElevation="0dp"
             app:strokeColor="@color/outline_dark"
             app:strokeWidth="1dp">
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
+                android:orientation="vertical"
                 android:padding="16dp">
-
-                <ImageView
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
-                    android:src="@drawable/ic_learn"
-                    app:tint="@color/um_green" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Emergency Drills"
-                        android:textColor="@color/text_primary"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Learn how to respond during emergencies"
-                        android:textColor="@color/text_secondary" />
-
-                </LinearLayout>
-
+                    android:text="Emergency Guides"
+                    android:textColor="@color/text_primary"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Know what to do in a disaster"
+                    android:textColor="@color/text_secondary" />
             </LinearLayout>
-
         </com.google.android.material.card.MaterialCardView>
-
     </LinearLayout>
-
 </ScrollView>
