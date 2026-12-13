@@ -48,6 +48,26 @@ public class ProfileFragment extends Fragment {
         tvProfilePoints = view.findViewById(R.id.tv_stat_points);
 
         loadUserProfile();
+
+        view.findViewById(R.id.btn_reset_progress).setOnClickListener(v ->
+                new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                        .setTitle("Reset all progress?")
+                        .setMessage("This deletes your points, badges and quiz scores.")
+                        .setNegativeButton("Cancel", null)
+                        .setPositiveButton("Reset", (d, w) -> {
+                            android.content.Context ctx = requireContext();
+                            DatabaseHelper.getInstance(ctx).resetAllData();
+                            String[] prefs = {"um_climate_user", "um_climate_gamification",
+                                    "um_climate_progress", "UMClimateCapChatHistory"};
+                            for (String name : prefs) {
+                                ctx.getSharedPreferences(name, android.content.Context.MODE_PRIVATE)
+                                        .edit().clear().apply();
+                            }
+                            android.widget.Toast.makeText(ctx, "Progress reset",
+                                    android.widget.Toast.LENGTH_SHORT).show();
+                            requireActivity().recreate();
+                        })
+                        .show());
     }
 
     private void loadUserProfile() {
@@ -90,6 +110,6 @@ public class ProfileFragment extends Fragment {
             }
         }
 
-        databaseHelper.close();
+        // Do not close the helper: it is a shared singleton used by the whole app.
     }
 }
