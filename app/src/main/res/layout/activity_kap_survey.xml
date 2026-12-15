@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F7FA"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Header -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="KAP Climate Survey &amp; Analytics"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#1B4332" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Track your Knowledge, Attitude &amp; Practice progress"
+            android:textSize="14sp"
+            android:textColor="#555555"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Analytics Summary Card (Reads from SQLite) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp"
+            android:elevation="2dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Your Saved KAP Progress"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#1B4332"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/tvBaselineSummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Baseline (Pre-Test): Not submitted yet"
+                android:textSize="14sp"
+                android:textColor="#333333"
+                android:layout_marginBottom="6dp" />
+
+            <TextView
+                android:id="@+id/tvFollowupSummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Follow-Up (Post-Test): Not submitted yet"
+                android:textSize="14sp"
+                android:textColor="#333333"
+                android:layout_marginBottom="6dp" />
+
+            <TextView
+                android:id="@+id/tvGrowthSummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Submit both surveys to see your improvement!"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="#2D6A4F" />
+        </LinearLayout>
+
+        <!-- Survey Form Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="16dp"
+            android:elevation="2dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1. Select Survey Type"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:layout_marginBottom="4dp" />
+
+            <RadioGroup
+                android:id="@+id/rgSurveyType"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="16dp">
+
+                <RadioButton
+                    android:id="@+id/rbBaseline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Baseline (Pre)"
+                    android:checked="true"
+                    android:layout_marginEnd="16dp" />
+
+                <RadioButton
+                    android:id="@+id/rbFollowup"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Follow-Up (Post)" />
+            </RadioGroup>
+
+            <!-- Knowledge Question -->
+            <TextView
+                android:id="@+id/tvKnowledgeLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Knowledge (3/5): How well do you know UM's Carbon-Neutral 2030 &amp; campus flood/haze protocols?"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp" />
+
+            <SeekBar
+                android:id="@+id/sbKnowledge"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="4"
+                android:progress="2"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Attitude Question -->
+            <TextView
+                android:id="@+id/tvAttitudeLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Attitude (3/5): How important is taking daily climate action &amp; disaster readiness on campus?"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp" />
+
+            <SeekBar
+                android:id="@+id/sbAttitude"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="4"
+                android:progress="2"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Practice Question -->
+            <TextView
+                android:id="@+id/tvPracticeLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Practice (3/5): How consistently do you recycle, save energy &amp; check campus weather alerts?"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp" />
+
+            <SeekBar
+                android:id="@+id/sbPractice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="4"
+                android:progress="2"
+                android:layout_marginBottom="20dp" />
+
+            <Button
+                android:id="@+id/btnSubmitKap"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Save KAP Survey Response"
+                android:backgroundTint="#2D6A4F"
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
