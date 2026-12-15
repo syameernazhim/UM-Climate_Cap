@@ -33,5 +33,9 @@
             android:name=".ai.AITutorActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".KapSurveyActivity"
+            android:exported="false" />
+
     </application>
 </manifest>
