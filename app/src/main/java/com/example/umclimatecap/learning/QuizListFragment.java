@@ -49,5 +49,18 @@ public class QuizListFragment extends Fragment {
                             .addToBackStack(null)
                             .commit();
                 });
+        // Lesson 03: Renewable Energy and Energy Conservation
+        view.findViewById(R.id.btnStartRenewableEnergy)
+                .setOnClickListener(v -> {
+
+                    getParentFragmentManager()
+                            .beginTransaction()
+                            .replace(
+                                    R.id.fragment_container,
+                                    new RenewableEnergyLessonDetailFragment()
+                            )
+                            .addToBackStack(null)
+                            .commit();
+                });
     }
 }

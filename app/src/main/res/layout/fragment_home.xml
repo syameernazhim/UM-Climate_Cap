@@ -294,6 +294,8 @@
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
 
+
+
         <!-- Emergency card -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_emergency"
@@ -307,25 +309,39 @@
             app:cardElevation="0dp"
             app:strokeColor="@color/outline_dark"
             app:strokeWidth="1dp">
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:padding="16dp">
+
+                <ImageView
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:src="@drawable/ic_emergency"
+                    app:tint="@color/um_green" />
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
                     android:text="Emergency Guides"
                     android:textColor="@color/text_primary"
                     android:textSize="18sp"
                     android:textStyle="bold" />
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:text="Know what to do in a disaster"
                     android:textColor="@color/text_secondary" />
+
             </LinearLayout>
+
         </com.google.android.material.card.MaterialCardView>
+
+
     </LinearLayout>
 </ScrollView>

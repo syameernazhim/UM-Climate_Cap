@@ -2,6 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#F5F8F5"
     android:fillViewport="true">
 
     <LinearLayout
@@ -10,7 +11,7 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- Page Title -->
+        <!-- PAGE TITLE -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -25,18 +26,19 @@
             android:layout_marginTop="6dp"
             android:text="Learn simple ways to build a more sustainable campus."
             android:textSize="14sp"
-            android:textColor="#666666" />
+            android:textColor="#455A4C" />
 
-        <!-- Section Title -->
+        <!-- SECTION TITLE -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
             android:text="Available Lessons"
             android:textSize="20sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:textColor="#183D2A" />
 
-        <!-- Lesson 01 Card -->
+        <!-- LESSON 01 CARD -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -68,7 +70,7 @@
                 android:layout_marginTop="8dp"
                 android:text="Discover how single-use plastics affect the environment and learn practical ways to reduce plastic waste on campus."
                 android:textSize="14sp"
-                android:textColor="#444444" />
+                android:textColor="#455A4C" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -76,7 +78,7 @@
                 android:layout_marginTop="12dp"
                 android:text="5–10 minutes"
                 android:textSize="12sp"
-                android:textColor="#666666" />
+                android:textColor="#455A4C" />
 
             <Button
                 android:id="@+id/btnStartQuiz"
@@ -87,7 +89,7 @@
 
         </LinearLayout>
 
-        <!-- Lesson 02 Card -->
+        <!-- LESSON 02 CARD -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -119,7 +121,7 @@
                 android:layout_marginTop="8dp"
                 android:text="Learn how to separate waste correctly, understand the 3R principles, and practise responsible waste disposal on campus."
                 android:textSize="14sp"
-                android:textColor="#444444" />
+                android:textColor="#455A4C" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -127,10 +129,61 @@
                 android:layout_marginTop="12dp"
                 android:text="5–10 minutes"
                 android:textSize="12sp"
-                android:textColor="#666666" />
+                android:textColor="#455A4C" />
 
             <Button
                 android:id="@+id/btnStartSmartWaste"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Start Learning" />
+
+        </LinearLayout>
+
+        <!-- LESSON 03 CARD -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical"
+            android:padding="18dp"
+            android:background="#E8F5E9">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="LESSON 03"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="#2E7D32" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Renewable Energy and Energy Conservation"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#1B5E20" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Explore renewable energy sources and discover practical ways to save electricity and reduce energy consumption on campus."
+                android:textSize="14sp"
+                android:textColor="#455A4C" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="5–10 minutes"
+                android:textSize="12sp"
+                android:textColor="#455A4C" />
+
+            <Button
+                android:id="@+id/btnStartRenewableEnergy"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"

@@ -11,383 +11,598 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- Lesson Header -->
+        <!-- LESSON HEADER -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="#1B5E3B"
             android:orientation="vertical"
-            android:padding="22dp"
-            android:background="#1B5E3B">
+            android:padding="22dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="MICRO-LEARNING • LESSON 02"
+                android:text="MICRO-LEARNING  •  LESSON 02"
+                android:textColor="#C8E6C9"
                 android:textSize="12sp"
-                android:textStyle="bold"
-                android:textColor="#C8E6C9" />
+                android:textStyle="bold" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
                 android:text="Smart Waste\nManagement"
+                android:textColor="#FFFFFF"
                 android:textSize="30sp"
-                android:textStyle="bold"
-                android:textColor="#FFFFFF" />
+                android:textStyle="bold" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="10dp"
                 android:text="Small actions, cleaner campus. Learn how to manage waste responsibly and make better choices every day."
+                android:textColor="#E8F5E9"
                 android:textSize="14sp"
-                android:textColor="#E8F5E9" />
+                android:lineSpacingExtra="3dp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="5–10 minutes"
+                android:layout_marginTop="18dp"
+                android:background="#347B52"
+                android:padding="10dp"
+                android:text="⏱  5–10 MIN READ"
+                android:textColor="#FFFFFF"
                 android:textSize="12sp"
-                android:textStyle="bold"
-                android:textColor="#FFFFFF" />
+                android:textStyle="bold" />
 
         </LinearLayout>
 
-        <!-- Introduction -->
+        <!-- LESSON IMAGE -->
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="190dp"
+            android:layout_marginTop="18dp"
+            android:background="#E8F5E9"
+            android:contentDescription="Smart waste management illustration"
+            android:padding="8dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/smart_waste_management" />
+
+        <!-- INTRODUCTION -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:text="01  |  INTRODUCTION"
+            android:textColor="#2E7D32"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="01  |  Understanding Waste"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="#1B5E20" />
+            android:layout_marginTop="8dp"
+            android:text="Understanding Waste"
+            android:textColor="#183D2A"
+            android:textSize="22sp"
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:text="Waste is produced through our daily activities, including eating, studying, shopping and travelling. When waste is not managed properly, it can pollute the environment, harm wildlife and contribute to climate change."
-            android:textSize="14sp"
-            android:lineSpacingExtra="4dp"
-            android:textColor="#444444" />
-
-        <!-- Waste Categories -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="02  |  Know Your Waste"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="#1B5E20" />
+            android:textColor="#455A4C"
+            android:textSize="15sp"
+            android:lineSpacingExtra="5dp" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="16dp"
+            android:background="#E5F3E8"
             android:orientation="vertical"
-            android:padding="16dp"
-            android:background="#FFFFFF">
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🌱  WHY DOES IT MATTER?"
+                android:textColor="#1B5E20"
+                android:textSize="14sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="♻ Recyclable Waste"
+                android:layout_marginTop="8dp"
+                android:text="Managing waste properly helps reduce pollution, protect wildlife and create a cleaner and healthier campus environment."
+                android:textColor="#355640"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+        </LinearLayout>
+
+        <!-- WASTE CATEGORIES -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="02  |  KNOW YOUR WASTE"
+            android:textColor="#2E7D32"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Different Types of Waste"
+            android:textColor="#183D2A"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Understanding waste categories helps us decide how to dispose of each item correctly."
+            android:textColor="#455A4C"
+            android:textSize="14sp"
+            android:lineSpacingExtra="4dp" />
+
+        <!-- RECYCLABLE WASTE -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="#FFFFFF"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="♻  Recyclable Waste"
+                android:textColor="#245B37"
                 android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="#2E7D32" />
+                android:textStyle="bold" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:text="Items such as clean paper, cardboard, metal cans and suitable plastic containers. Check local recycling guidelines before disposal."
+                android:textColor="#607064"
                 android:textSize="14sp"
-                android:textColor="#444444" />
+                android:lineSpacingExtra="3dp" />
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginTop="14dp"
-                android:layout_marginBottom="14dp"
-                android:background="#E0E0E0" />
+        </LinearLayout>
+
+        <!-- ORGANIC WASTE -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="#FFFFFF"
+            android:orientation="vertical"
+            android:padding="16dp">
 
             <TextView
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Food and Organic Waste"
+                android:text="🍃  Food and Organic Waste"
+                android:textColor="#245B37"
                 android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="#2E7D32" />
+                android:textStyle="bold" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:text="Food scraps, fruit peels and other biodegradable materials. These may be suitable for composting where facilities are available."
+                android:textColor="#607064"
                 android:textSize="14sp"
-                android:textColor="#444444" />
+                android:lineSpacingExtra="3dp" />
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginTop="14dp"
-                android:layout_marginBottom="14dp"
-                android:background="#E0E0E0" />
+        </LinearLayout>
+
+        <!-- GENERAL WASTE -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="#FFFFFF"
+            android:orientation="vertical"
+            android:padding="16dp">
 
             <TextView
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="General Waste"
+                android:text="🗑  General Waste"
+                android:textColor="#245B37"
                 android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="#2E7D32" />
+                android:textStyle="bold" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:text="Waste that cannot be recycled or composted through the available facilities. Dispose of it in the appropriate general waste bin."
+                android:textColor="#607064"
                 android:textSize="14sp"
-                android:textColor="#444444" />
+                android:lineSpacingExtra="3dp" />
 
         </LinearLayout>
 
-        <!-- 3R Principles -->
+        <!-- 3R PRINCIPLES -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="03  |  THE 3R PRINCIPLES"
+            android:textColor="#2E7D32"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="03  |  The 3R Principles"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="#1B5E20" />
+            android:layout_marginTop="8dp"
+            android:text="Reduce, Reuse and Recycle"
+            android:textColor="#183D2A"
+            android:textSize="22sp"
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="The 3R principles help us reduce the amount of waste we produce."
+            android:textColor="#455A4C"
             android:textSize="14sp"
-            android:textColor="#444444" />
+            android:lineSpacingExtra="4dp" />
 
+        <!-- REDUCE -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="14dp"
+            android:background="#E5F3E8"
             android:orientation="vertical"
-            android:padding="16dp"
-            android:background="#E5F3E8">
+            android:padding="16dp">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="1. REDUCE"
-                android:textSize="17sp"
-                android:textStyle="bold"
-                android:textColor="#1B5E20" />
+                android:text="01  |  REDUCE"
+                android:textColor="#1B5E20"
+                android:textSize="14sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
                 android:text="Use fewer disposable items. Bring your own water bottle, lunch box and reusable shopping bag."
+                android:textColor="#355640"
                 android:textSize="14sp"
-                android:textColor="#444444" />
+                android:lineSpacingExtra="4dp" />
+
+        </LinearLayout>
+
+        <!-- REUSE -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="#E5F3E8"
+            android:orientation="vertical"
+            android:padding="16dp">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:text="2. REUSE"
-                android:textSize="17sp"
-                android:textStyle="bold"
-                android:textColor="#1B5E20" />
+                android:text="02  |  REUSE"
+                android:textColor="#1B5E20"
+                android:textSize="14sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
                 android:text="Use items more than once instead of throwing them away. Reuse containers, bags and stationery where possible."
+                android:textColor="#355640"
                 android:textSize="14sp"
-                android:textColor="#444444" />
+                android:lineSpacingExtra="4dp" />
+
+        </LinearLayout>
+
+        <!-- RECYCLE -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="#E5F3E8"
+            android:orientation="vertical"
+            android:padding="16dp">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:text="3. RECYCLE"
-                android:textSize="17sp"
-                android:textStyle="bold"
-                android:textColor="#1B5E20" />
+                android:text="03  |  RECYCLE"
+                android:textColor="#1B5E20"
+                android:textSize="14sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
                 android:text="Separate recyclable materials and place them in the correct recycling bins according to local guidelines."
+                android:textColor="#355640"
                 android:textSize="14sp"
-                android:textColor="#444444" />
+                android:lineSpacingExtra="4dp" />
 
         </LinearLayout>
 
-        <!-- Proper Waste Disposal -->
+        <!-- PROPER WASTE DISPOSAL -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="04  |  PROPER WASTE DISPOSAL"
+            android:textColor="#2E7D32"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="04  |  Proper Waste Disposal"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="#1B5E20" />
+            android:layout_marginTop="8dp"
+            android:text="Dispose of Waste Responsibly"
+            android:textColor="#183D2A"
+            android:textSize="22sp"
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="Follow these simple practices when disposing of waste on campus:"
+            android:textColor="#455A4C"
             android:textSize="14sp"
-            android:textColor="#444444" />
+            android:lineSpacingExtra="4dp" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
+            android:background="#FFFFFF"
             android:orientation="vertical"
-            android:padding="16dp"
-            android:background="#FFFFFF">
+            android:padding="16dp">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="✓  Separate waste according to the bin labels."
+                android:textColor="#455A4C"
                 android:textSize="14sp"
-                android:textColor="#444444" />
+                android:lineSpacingExtra="4dp" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:text="✓  Empty and rinse containers when required before recycling."
+                android:textColor="#455A4C"
                 android:textSize="14sp"
-                android:textColor="#444444" />
+                android:lineSpacingExtra="4dp" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:text="✓  Do not mix food waste with recyclable materials."
+                android:textColor="#455A4C"
                 android:textSize="14sp"
-                android:textColor="#444444" />
+                android:lineSpacingExtra="4dp" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:text="✓  Send used batteries and electronic waste to designated collection points."
+                android:textColor="#455A4C"
                 android:textSize="14sp"
-                android:textColor="#444444" />
+                android:lineSpacingExtra="4dp" />
 
         </LinearLayout>
 
-        <!-- Campus Actions -->
+        <!-- CAMPUS ACTIONS -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="05  |  TAKE ACTION"
+            android:textColor="#2E7D32"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="05  |  What Can You Do on Campus?"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="#1B5E20" />
+            android:layout_marginTop="8dp"
+            android:text="What Can You Do on Campus?"
+            android:textColor="#183D2A"
+            android:textSize="22sp"
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="Everyone can contribute to a cleaner campus through small daily habits."
+            android:textColor="#455A4C"
             android:textSize="14sp"
-            android:textColor="#444444" />
+            android:lineSpacingExtra="4dp" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="14dp"
+            android:background="#E5F3E8"
             android:orientation="vertical"
-            android:padding="16dp"
-            android:background="#E5F3E8">
+            android:padding="16dp">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="• Bring a reusable bottle and food container."
+                android:text="♻  PRACTISE THE 3R PRINCIPLES"
+                android:textColor="#1B5E20"
                 android:textSize="14sp"
-                android:textColor="#333333" />
+                android:textStyle="bold" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="• Avoid unnecessary packaging and disposable cutlery."
-                android:textSize="14sp"
-                android:textColor="#333333" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="• Sort your waste before throwing it away."
-                android:textSize="14sp"
-                android:textColor="#333333" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="• Encourage friends to practise the 3R principles."
-                android:textSize="14sp"
-                android:textColor="#333333" />
+                android:layout_marginTop="5dp"
+                android:text="Bring a reusable bottle and food container."
+                android:textColor="#355640"
+                android:textSize="14sp" />
 
         </LinearLayout>
 
-        <!-- Key Takeaway -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="#E5F3E8"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🛍  AVOID UNNECESSARY WASTE"
+                android:textColor="#1B5E20"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="Avoid unnecessary packaging and disposable cutlery."
+                android:textColor="#355640"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="#E5F3E8"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🗑  SORT YOUR WASTE"
+                android:textColor="#1B5E20"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="Sort your waste before throwing it away."
+                android:textColor="#355640"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="#E5F3E8"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🤝  INSPIRE OTHERS"
+                android:textColor="#1B5E20"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="Encourage friends to practise the 3R principles."
+                android:textColor="#355640"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <!-- KEY TAKEAWAY -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
+            android:background="#1B5E3B"
             android:orientation="vertical"
-            android:padding="18dp"
-            android:background="#1B5E3B">
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🌍  YOUR TAKEAWAY"
+                android:textColor="#C8E6C9"
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="KEY TAKEAWAY"
-                android:textSize="13sp"
-                android:textStyle="bold"
-                android:textColor="#C8E6C9" />
+                android:layout_marginTop="10dp"
+                android:text="Good waste management starts with you."
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Good waste management starts with you. Reduce what you use, reuse what you can and recycle correctly."
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="#FFFFFF" />
+                android:text="Reduce what you use, reuse what you can and recycle correctly. Small actions can make a big difference in creating a cleaner and more sustainable campus."
+                android:textColor="#E8F5E9"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
 
         </LinearLayout>
 
-        <!-- Start Quiz Button -->
+        <!-- QUIZ BUTTON -->
         <Button
             android:id="@+id/btnStartLessonQuiz"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="56dp"
             android:layout_marginTop="24dp"
             android:layout_marginBottom="20dp"
-            android:text="Start Lesson Quiz" />
+            android:backgroundTint="#2E7D32"
+            android:text="Test Your Knowledge  →"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
 
     </LinearLayout>
 
