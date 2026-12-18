@@ -84,9 +84,17 @@ public class QuizFragment extends Fragment {
         String quizId = requireArguments().getString(ARG_QUIZ_ID);
 
         if ("smart_waste".equals(quizId)) {
+
             loadSmartWasteQuiz();
             tvQuizTitle.setText("Smart Waste Management Quiz");
+
+        } else if ("renewable_energy".equals(quizId)) {
+
+            loadRenewableEnergyQuiz();
+            tvQuizTitle.setText("Renewable Energy Quiz");
+
         } else {
+
             loadPlasticFreeQuiz();
             tvQuizTitle.setText("Plastic-Free Campus Quiz");
         }
@@ -189,6 +197,52 @@ public class QuizFragment extends Fragment {
         };
 
         correctAnswers = new int[]{0, 1, 2, 3, 2};
+    }
+
+    private void loadRenewableEnergyQuiz() {
+
+        questions = new String[]{
+                "Which of the following is a renewable energy source?",
+                "How does solar energy generate electricity?",
+                "Which renewable energy source uses moving air?",
+                "Why is renewable energy better for the environment?",
+                "Which action helps conserve energy on campus?"
+        };
+
+        answers = new String[][]{
+                {
+                        "Coal",
+                        "Natural gas",
+                        "Solar energy",
+                        "Petroleum"
+                },
+                {
+                        "By burning plastic",
+                        "By converting sunlight into electricity",
+                        "By using coal",
+                        "By burning petrol"
+                },
+                {
+                        "Hydropower",
+                        "Biomass",
+                        "Wind energy",
+                        "Natural gas"
+                },
+                {
+                        "It produces more air pollution",
+                        "It reduces reliance on fossil fuels",
+                        "It increases carbon emissions",
+                        "It uses more non-renewable resources"
+                },
+                {
+                        "Leaving lights switched on",
+                        "Keeping air conditioning running unnecessarily",
+                        "Switching off lights and electrical appliances when not in use",
+                        "Leaving computers running overnight"
+                }
+        };
+
+        correctAnswers = new int[]{2, 1, 2, 1, 2};
     }
 
     private void showQuestion() {
