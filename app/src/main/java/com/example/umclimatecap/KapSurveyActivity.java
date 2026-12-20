@@ -2,21 +2,23 @@ package com.example.umclimatecap;
 
 import android.database.Cursor;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
-import android.widget.RadioButton;
-import android.widget.SeekBar;
+import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.umclimatecap.data.DatabaseHelper;
+import com.google.android.material.appbar.MaterialToolbar;
 
 public class KapSurveyActivity extends AppCompatActivity {
 
-    private RadioButton rbBaseline;
-    private SeekBar sbKnowledge, sbAttitude, sbPractice;
-    private TextView tvKnowledgeLabel, tvAttitudeLabel, tvPracticeLabel;
+    private RadioGroup rgK1, rgK2, rgK3;
+    private RadioGroup rgA1, rgA2, rgA3;
+    private RadioGroup rgP1, rgP2, rgP3;
+
     private TextView tvBaselineSummary, tvFollowupSummary, tvGrowthSummary;
 
     @Override
@@ -24,65 +26,98 @@ public class KapSurveyActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_kap_survey);
 
-        rbBaseline = findViewById(R.id.rbBaseline);
-        sbKnowledge = findViewById(R.id.sbKnowledge);
-        sbAttitude = findViewById(R.id.sbAttitude);
-        sbPractice = findViewById(R.id.sbPractice);
+        // Toolbar & back button
+        MaterialToolbar toolbar = findViewById(R.id.toolbarKapSurvey);
+        setSupportActionBar(toolbar);
+        toolbar.setNavigationOnClickListener(v -> finish());
 
-        tvKnowledgeLabel = findViewById(R.id.tvKnowledgeLabel);
-        tvAttitudeLabel = findViewById(R.id.tvAttitudeLabel);
-        tvPracticeLabel = findViewById(R.id.tvPracticeLabel);
+        // Bind the 9 RadioGroups
+        rgK1 = findViewById(R.id.rgK1);
+        rgK2 = findViewById(R.id.rgK2);
+        rgK3 = findViewById(R.id.rgK3);
+
+        rgA1 = findViewById(R.id.rgA1);
+        rgA2 = findViewById(R.id.rgA2);
+        rgA3 = findViewById(R.id.rgA3);
+
+        rgP1 = findViewById(R.id.rgP1);
+        rgP2 = findViewById(R.id.rgP2);
+        rgP3 = findViewById(R.id.rgP3);
 
         tvBaselineSummary = findViewById(R.id.tvBaselineSummary);
         tvFollowupSummary = findViewById(R.id.tvFollowupSummary);
         tvGrowthSummary = findViewById(R.id.tvGrowthSummary);
+
         Button btnSubmitKap = findViewById(R.id.btnSubmitKap);
-
-        setupSeekBarListeners();
-        loadKapAnalytics();
-
         btnSubmitKap.setOnClickListener(v -> saveSurvey());
+
+        loadKapAnalytics();
     }
 
-    private void setupSeekBarListeners() {
-        sbKnowledge.setOnSeekBarChangeListener(new SimpleSeekListener() {
-            @Override
-            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                int score = progress + 1;
-                tvKnowledgeLabel.setText("Knowledge (" + score + "/5): How well do you know UM's Carbon-Neutral 2030 & campus flood/haze protocols?");
+    private boolean hasBaseline() {
+        DatabaseHelper db = DatabaseHelper.getInstance(this);
+        Cursor cursor = db.getSurveyHistory();
+        boolean found = false;
+        while (cursor.moveToNext()) {
+            String type = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_SURVEY_TYPE));
+            if ("baseline".equalsIgnoreCase(type)) {
+                found = true;
+                break;
             }
-        });
+        }
+        cursor.close();
+        return found;
+    }
 
-        sbAttitude.setOnSeekBarChangeListener(new SimpleSeekListener() {
-            @Override
-            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                int score = progress + 1;
-                tvAttitudeLabel.setText("Attitude (" + score + "/5): How important is taking daily climate action & disaster readiness on campus?");
-            }
-        });
-
-        sbPractice.setOnSeekBarChangeListener(new SimpleSeekListener() {
-            @Override
-            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                int score = progress + 1;
-                tvPracticeLabel.setText("Practice (" + score + "/5): How consistently do you recycle, save energy & check campus weather alerts?");
-            }
-        });
+    private int getTagScore(RadioGroup group) {
+        int checkedId = group.getCheckedRadioButtonId();
+        if (checkedId == -1) return -1;
+        View rb = group.findViewById(checkedId);
+        Object tag = rb.getTag();
+        return tag != null ? Integer.parseInt(tag.toString()) : 1;
     }
 
     private void saveSurvey() {
-        // Convert 1-5 slider scale to percentage (20, 40, 60, 80, 100)
-        int kPercent = (sbKnowledge.getProgress() + 1) * 20;
-        int aPercent = (sbAttitude.getProgress() + 1) * 20;
-        int pPercent = (sbPractice.getProgress() + 1) * 20;
+        // 1. Validate all 9 questions are answered
+        if (rgK1.getCheckedRadioButtonId() == -1 || rgK2.getCheckedRadioButtonId() == -1 || rgK3.getCheckedRadioButtonId() == -1
+                || rgA1.getCheckedRadioButtonId() == -1 || rgA2.getCheckedRadioButtonId() == -1 || rgA3.getCheckedRadioButtonId() == -1
+                || rgP1.getCheckedRadioButtonId() == -1 || rgP2.getCheckedRadioButtonId() == -1 || rgP3.getCheckedRadioButtonId() == -1) {
+            Toast.makeText(this, "Please answer all 9 questions.", Toast.LENGTH_SHORT).show();
+            return;
+        }
 
-        String surveyType = rbBaseline.isChecked() ? "baseline" : "followup";
+        // 2. Knowledge quiz score (0, 33, 67, or 100%)
+        int correctK = 0;
+        if (rgK1.getCheckedRadioButtonId() == R.id.rbK1Correct) correctK++;
+        if (rgK2.getCheckedRadioButtonId() == R.id.rbK2Correct) correctK++;
+        if (rgK3.getCheckedRadioButtonId() == R.id.rbK3Correct) correctK++;
+        int kPercent = Math.round((correctK * 100f) / 3f);
+
+        // 3. Attitude & Practice scores (sum of 1-3 tags, out of 9)
+        int aSum = getTagScore(rgA1) + getTagScore(rgA2) + getTagScore(rgA3);
+        int pSum = getTagScore(rgP1) + getTagScore(rgP2) + getTagScore(rgP3);
+        int aPercent = Math.round((aSum * 100f) / 9f);
+        int pPercent = Math.round((pSum * 100f) / 9f);
+
+        // 4. Auto-pick baseline vs followup
+        String surveyType = hasBaseline() ? "followup" : "baseline";
 
         DatabaseHelper db = DatabaseHelper.getInstance(this);
         boolean success = db.saveSurveyResponse(kPercent, aPercent, pPercent, surveyType);
 
         if (success) {
-            Toast.makeText(this, "Saved " + surveyType + " KAP response!", Toast.LENGTH_SHORT).show();
+            // Award 15 points (PointsRules.SURVEY_COMPLETED)
+            // Replace with your repo's actual method if it uses a different signature:
+            db.addPoints(PointsRules.SURVEY_COMPLETED); // or PointsManager / RewardsHelper
+
+            // Unlock Campus Voice badge (use your repo's actual badge constant/method)
+            db.unlockBadge("campus_voice"); // or BadgeManager.unlock(this, "CAMPUS_VOICE")
+
+            Toast.makeText(
+                    this,
+                    "Saved " + surveyType + "! Knowledge: " + correctK + "/3 (+15 pts, Campus Voice badge)",
+                    Toast.LENGTH_LONG
+            ).show();
             loadKapAnalytics();
         } else {
             Toast.makeText(this, "Failed to save survey.", Toast.LENGTH_SHORT).show();
@@ -127,13 +162,5 @@ public class KapSurveyActivity extends AppCompatActivity {
             String sign = diff >= 0 ? "+" : "";
             tvGrowthSummary.setText("Overall KAP Change: " + sign + diff + "% (" + baseAvg + "% -> " + followAvg + "%)");
         }
-    }
-
-    private abstract static class SimpleSeekListener implements SeekBar.OnSeekBarChangeListener {
-        @Override
-        public void onStartTrackingTouch(SeekBar seekBar) {}
-
-        @Override
-        public void onStopTrackingTouch(SeekBar seekBar) {}
     }
 }

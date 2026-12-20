@@ -55,6 +55,13 @@ public class HomeFragment extends Fragment {
             startActivity(intent);
         });
 
+        // Climate check-in: open KAP Survey
+        View cardClimateCheckIn = v.findViewById(R.id.cardClimateCheckIn);
+        cardClimateCheckIn.setOnClickListener(x -> {
+            Intent intent = new Intent(requireContext(), KapSurveyActivity.class);
+            startActivity(intent);
+        });
+
         // Learn
         v.findViewById(R.id.card_learn)
                 .setOnClickListener(x -> nav.navigate(R.id.learnFragment));
