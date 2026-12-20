@@ -1,4 +1,3 @@
-
 package com.example.umclimatecap;
 
 import android.os.Bundle;
@@ -8,6 +7,8 @@ import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.NavigationUI;
 
+import com.example.umclimatecap.gamification.GamificationManager;
+import com.example.umclimatecap.gamification.GamificationUi;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class MainActivity extends AppCompatActivity {
@@ -22,6 +23,18 @@ public class MainActivity extends AppCompatActivity {
         NavController navController = navHost.getNavController();
 
         BottomNavigationView bottomNav = findViewById(R.id.bottom_nav);
-        NavigationUI.setupWithNavController(bottomNav, navController);
+        bottomNav.setOnItemSelectedListener(item -> {
+            if (item.getItemId() == R.id.homeFragment) {
+                navController.popBackStack(R.id.homeFragment, false);
+                return true;
+            }
+
+            return NavigationUI.onNavDestinationSelected(item, navController);
+        });
+
+        // Module 3: daily login streak, daily bonus points and badge check
+        if (savedInstanceState == null) {
+            GamificationUi.showOutcome(this, GamificationManager.recordDailyActivity(this));
+        }
     }
 }

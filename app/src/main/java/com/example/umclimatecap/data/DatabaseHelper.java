@@ -206,6 +206,28 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return streak;
     }
 
+    // Wipes all progress and puts the single local user back to a fresh state.
+    public void resetAllData() {
+        SQLiteDatabase db = getWritableDatabase();
+        db.beginTransaction();
+        try {
+            db.delete(TABLE_QUIZ_SCORES, null, null);
+            db.delete(TABLE_BADGES, null, null);
+            db.delete(TABLE_SURVEY, null, null);
+
+            ContentValues values = new ContentValues();
+            values.put(COLUMN_USERNAME, "UM Student");
+            values.put(COLUMN_POINTS, 0);
+            values.put(COLUMN_STREAK, 0);
+            values.putNull(COLUMN_LAST_ACTIVE);
+            db.update(TABLE_USER, values, COLUMN_USER_ID + " = 1", null);
+
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
+    }
+
     // ==========================================
     // READ METHODS (callers must close cursors)
     // ==========================================
