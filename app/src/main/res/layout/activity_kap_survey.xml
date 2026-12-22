@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_black"
+    android:orientation="vertical">
+
+    <!-- Toolbar with back button -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbarKapSurvey"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/bg_black"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationIconTint="@color/text_primary"
+        app:title="Climate check-in"
+        app:titleTextColor="@color/text_primary" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:padding="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Header -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="KAP Climate Survey &amp; Analytics"
+                android:textColor="@color/text_primary"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="16dp"
+                android:text="Baseline is automatic on your first try; follow-up after that."
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp" />
+
+            <!-- Analytics Summary Card (Reads from SQLite) -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="@color/um_green_container"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:text="Your Saved KAP Progress"
+                        android:textColor="@color/um_green_dark"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvBaselineSummary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"
+                        android:text="Baseline (Pre-Test): Not submitted yet"
+                        android:textColor="@color/um_green_dark"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/tvFollowupSummary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"
+                        android:text="Follow-Up (Post-Test): Not submitted yet"
+                        android:textColor="@color/um_green_dark"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/tvGrowthSummary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Submit both surveys to see your improvement!"
+                        android:textColor="@color/um_green_dark"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Survey Form Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/bg_black"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/outline_dark"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <!-- KNOWLEDGE (Quiz-style: right/wrong) -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Knowledge (Quiz)"
+                        android:textColor="@color/um_green"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <!-- K1 -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="1. Which gas is the main driver of human-caused global warming?"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/rgK1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <RadioButton
+                            android:id="@+id/rbK1Correct"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Carbon dioxide (CO2)"
+                            android:textColor="@color/text_primary"
+                            app:buttonTint="@color/um_green" />
+
+                        <RadioButton
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Oxygen (O2)"
+                            android:textColor="@color/text_primary"
+                            app:buttonTint="@color/um_green" />
+
+                        <RadioButton
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Nitrogen (N2)"
+                            android:textColor="@color/text_primary"
+                            app:buttonTint="@color/um_green" />
+                    </RadioGroup>
+
+                    <!-- K2 -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="2. During heavy haze (API above 200), what is the safest campus action?"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/rgK2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <RadioButton
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Do intense outdoor sports"
+                            android:textColor="@color/text_primary"
+                            app:buttonTint="@color/um_green" />
+
+                        <RadioButton
+                            android:id="@+id/rbK2Correct"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Stay indoors and wear an N95 mask outside"
+                            android:textColor="@color/text_primary"
+                            app:buttonTint="@color/um_green" />
+
+                        <RadioButton
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Open all windows for ventilation"
+                            android:textColor="@color/text_primary"
+                            app:buttonTint="@color/um_green" />
+                    </RadioGroup>
+
+                    <!-- K3 -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="3. What is the goal of a carbon-neutral campus?"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/rgK3"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <RadioButton
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Stop using all electricity"
+                            android:textColor="@color/text_primary"
+                            app:buttonTint="@color/um_green" />
+
+                        <RadioButton
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Double campus parking"
+                            android:textColor="@color/text_primary"
+                            app:buttonTint="@color/um_green" />
+
+                        <RadioButton
+                            android:id="@+id/rbK3Correct"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Balance emissions emitted with carbon removed/offset"
+                            android:textColor="@color/text_primary"
+                            app:buttonTint="@color/um_green" />
+                    </RadioGroup>
+
+                    <!-- ATTITUDE -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:text="Attitude"
+                        android:textColor="@color/um_green"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <!-- A1 -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="4. Daily student habits can meaningfully reduce campus emissions."
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/rgA1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="1" android:text="Disagree" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="2" android:text="Neutral" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="3" android:text="Agree" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                    </RadioGroup>
+
+                    <!-- A2 -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="5. Knowing campus flood and haze emergency guides is important."
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/rgA2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="1" android:text="Disagree" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="2" android:text="Neutral" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="3" android:text="Agree" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                    </RadioGroup>
+
+                    <!-- A3 -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="6. Universities should lead by example on climate action."
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/rgA3"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="1" android:text="Disagree" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="2" android:text="Neutral" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="3" android:text="Agree" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                    </RadioGroup>
+
+                    <!-- PRACTICE -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:text="Practice"
+                        android:textColor="@color/um_green"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <!-- P1 -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="7. How often do you switch off lights/AC when leaving a room?"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/rgP1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="1" android:text="Rarely" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="2" android:text="Sometimes" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="3" android:text="Always" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                    </RadioGroup>
+
+                    <!-- P2 -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="8. How often do you use a reusable bottle or bag instead of single-use plastic?"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/rgP2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="1" android:text="Rarely" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="2" android:text="Sometimes" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="3" android:text="Always" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                    </RadioGroup>
+
+                    <!-- P3 -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="9. How often do you check weather or haze alerts before going out?"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/rgP3"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="1" android:text="Rarely" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="2" android:text="Sometimes" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="3" android:text="Always" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                    </RadioGroup>
+
+                    <Button
+                        android:id="@+id/btnSubmitKap"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="24dp"
+                        android:backgroundTint="@color/um_green"
+                        android:text="Save KAP Survey Response"
+                        android:textColor="@color/bg_black"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
