@@ -1,3 +1,4 @@
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.google.services)
@@ -51,7 +52,8 @@ dependencies {
     // Firebase AI Logic
     implementation("com.google.firebase:firebase-ai")
 
-    // Firebase App Check (debug only)
+    // Firebase App Check
+    implementation("com.google.firebase:firebase-appcheck-playintegrity")
     debugImplementation("com.google.firebase:firebase-appcheck-debug")
 
     // Java support libraries
