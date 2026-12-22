@@ -306,4 +306,92 @@
                         android:layout_height="wrap_content">
 
                         <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="1" android:text="Disagree" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
-                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="2" android:text="Neutral" android:textColor="@color/text
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="2" android:text="Neutral" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="3" android:text="Agree" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                    </RadioGroup>
+
+                    <!-- PRACTICE -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:text="Practice"
+                        android:textColor="@color/um_green"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <!-- P1 -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="7. How often do you switch off lights/AC when leaving a room?"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/rgP1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="1" android:text="Rarely" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="2" android:text="Sometimes" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="3" android:text="Always" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                    </RadioGroup>
+
+                    <!-- P2 -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="8. How often do you use a reusable bottle or bag instead of single-use plastic?"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/rgP2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="1" android:text="Rarely" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="2" android:text="Sometimes" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="3" android:text="Always" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                    </RadioGroup>
+
+                    <!-- P3 -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="9. How often do you check weather or haze alerts before going out?"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/rgP3"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="1" android:text="Rarely" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="2" android:text="Sometimes" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                        <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="3" android:text="Always" android:textColor="@color/text_primary" app:buttonTint="@color/um_green" />
+                    </RadioGroup>
+
+                    <Button
+                        android:id="@+id/btnSubmitKap"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="24dp"
+                        android:backgroundTint="@color/um_green"
+                        android:text="Save KAP Survey Response"
+                        android:textColor="@color/bg_black"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

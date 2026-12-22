@@ -11,6 +11,8 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.umclimatecap.data.DatabaseHelper;
+import com.example.umclimatecap.gamification.Badge;
+import com.example.umclimatecap.gamification.PointsRules;
 import com.google.android.material.appbar.MaterialToolbar;
 
 public class KapSurveyActivity extends AppCompatActivity {
@@ -57,16 +59,19 @@ public class KapSurveyActivity extends AppCompatActivity {
     private boolean hasBaseline() {
         DatabaseHelper db = DatabaseHelper.getInstance(this);
         Cursor cursor = db.getSurveyHistory();
-        boolean found = false;
-        while (cursor.moveToNext()) {
-            String type = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_SURVEY_TYPE));
-            if ("baseline".equalsIgnoreCase(type)) {
-                found = true;
-                break;
+        if (cursor != null) {
+            try {
+                while (cursor.moveToNext()) {
+                    String type = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_SURVEY_TYPE));
+                    if ("baseline".equalsIgnoreCase(type)) {
+                        return true;
+                    }
+                }
+            } finally {
+                cursor.close();
             }
         }
-        cursor.close();
-        return found;
+        return false;
     }
 
     private int getTagScore(RadioGroup group) {
@@ -82,7 +87,7 @@ public class KapSurveyActivity extends AppCompatActivity {
         if (rgK1.getCheckedRadioButtonId() == -1 || rgK2.getCheckedRadioButtonId() == -1 || rgK3.getCheckedRadioButtonId() == -1
                 || rgA1.getCheckedRadioButtonId() == -1 || rgA2.getCheckedRadioButtonId() == -1 || rgA3.getCheckedRadioButtonId() == -1
                 || rgP1.getCheckedRadioButtonId() == -1 || rgP2.getCheckedRadioButtonId() == -1 || rgP3.getCheckedRadioButtonId() == -1) {
-            Toast.makeText(this, "Please answer all 9 questions.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.kap_all_questions_required, Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -107,20 +112,19 @@ public class KapSurveyActivity extends AppCompatActivity {
 
         if (success) {
             // Award 15 points (PointsRules.SURVEY_COMPLETED)
-            // Replace with your repo's actual method if it uses a different signature:
-            db.addPoints(PointsRules.SURVEY_COMPLETED); // or PointsManager / RewardsHelper
+            db.addPoints(PointsRules.SURVEY_COMPLETED);
 
-            // Unlock Campus Voice badge (use your repo's actual badge constant/method)
-            db.unlockBadge("campus_voice"); // or BadgeManager.unlock(this, "CAMPUS_VOICE")
+            // Unlock Campus Voice badge
+            db.unlockBadge(Badge.KAP_REPORTER.getDisplayName());
 
             Toast.makeText(
                     this,
-                    "Saved " + surveyType + "! Knowledge: " + correctK + "/3 (+15 pts, Campus Voice badge)",
+                    getString(R.string.kap_save_success, surveyType, correctK),
                     Toast.LENGTH_LONG
             ).show();
             loadKapAnalytics();
         } else {
-            Toast.makeText(this, "Failed to save survey.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.kap_save_failed, Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -131,36 +135,41 @@ public class KapSurveyActivity extends AppCompatActivity {
         int baseK = -1, baseA = -1, baseP = -1;
         int followK = -1, followA = -1, followP = -1;
 
-        while (cursor.moveToNext()) {
-            int k = cursor.getInt(cursor.getColumnIndexOrThrow("knowledge_score"));
-            int a = cursor.getInt(cursor.getColumnIndexOrThrow("attitude_score"));
-            int p = cursor.getInt(cursor.getColumnIndexOrThrow("practice_score"));
-            String type = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_SURVEY_TYPE));
+        if (cursor != null) {
+            try {
+                while (cursor.moveToNext()) {
+                    int k = cursor.getInt(cursor.getColumnIndexOrThrow("knowledge_score"));
+                    int a = cursor.getInt(cursor.getColumnIndexOrThrow("attitude_score"));
+                    int p = cursor.getInt(cursor.getColumnIndexOrThrow("practice_score"));
+                    String type = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_SURVEY_TYPE));
 
-            if ("baseline".equalsIgnoreCase(type)) {
-                baseK = k;
-                baseA = a;
-                baseP = p;
-            } else if ("followup".equalsIgnoreCase(type)) {
-                followK = k;
-                followA = a;
-                followP = p;
+                    if ("baseline".equalsIgnoreCase(type)) {
+                        baseK = k;
+                        baseA = a;
+                        baseP = p;
+                    } else if ("followup".equalsIgnoreCase(type)) {
+                        followK = k;
+                        followA = a;
+                        followP = p;
+                    }
+                }
+            } finally {
+                cursor.close();
             }
         }
-        cursor.close();
 
         if (baseK != -1) {
-            tvBaselineSummary.setText("Baseline (Pre): K=" + baseK + "% | A=" + baseA + "% | P=" + baseP + "%");
+            tvBaselineSummary.setText(getString(R.string.kap_baseline_summary, baseK, baseA, baseP));
         }
         if (followK != -1) {
-            tvFollowupSummary.setText("Follow-Up (Post): K=" + followK + "% | A=" + followA + "% | P=" + followP + "%");
+            tvFollowupSummary.setText(getString(R.string.kap_followup_summary, followK, followA, followP));
         }
         if (baseK != -1 && followK != -1) {
             int baseAvg = (baseK + baseA + baseP) / 3;
             int followAvg = (followK + followA + followP) / 3;
             int diff = followAvg - baseAvg;
             String sign = diff >= 0 ? "+" : "";
-            tvGrowthSummary.setText("Overall KAP Change: " + sign + diff + "% (" + baseAvg + "% -> " + followAvg + "%)");
+            tvGrowthSummary.setText(getString(R.string.kap_growth_summary, sign, diff, baseAvg, followAvg));
         }
     }
 }
