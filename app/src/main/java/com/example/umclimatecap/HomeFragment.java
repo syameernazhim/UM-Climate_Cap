@@ -18,8 +18,8 @@ import com.google.android.material.progressindicator.LinearProgressIndicator;
 
 public class HomeFragment extends Fragment {
 
-    private static final int TOTAL_LESSONS = 2;
-    private static final int TOTAL_QUIZZES = 2;
+    private static final int TOTAL_LESSONS = 3;
+    private static final int TOTAL_QUIZZES = 3;
 
     private TextView tvPercent, tvLabel, tvHint;
     private LinearProgressIndicator progressBar;
